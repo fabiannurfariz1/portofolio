@@ -25,7 +25,7 @@ const data = {
       }
     ],
     "pelatihan": [
-      "Future Leader School, UNS"
+      "Future Leader School, UNS (Sep – Dec 2024)"
     ],
     "bahasa": "Indonesian; English (good comprehension); Japanese (beginner)",
     "tentang": [
@@ -52,7 +52,7 @@ const data = {
     },
     "ai": {
       "nama": "AI / Machine Learning",
-      "ringkasan": "Aspiring AI / Machine Learning practitioner who has written Perceptron code and built regression models in team projects.",
+      "ringkasan": "Aspiring AI / Machine Learning practitioner who has coded a rain prediction model and built price estimation models in team projects.",
       "urutan": [
         "payung",
         "harga-rumah"
@@ -123,7 +123,17 @@ const data = {
       "poinCV": [
         "Built Linear Regression, Gradient Boosting and XGBoost models to predict house prices in Yogyakarta (1,579 observations).",
         "The team selected XGBoost as the final model: cross-validation RMSLE 0.353, test R² 0.634."
-      ]
+      ],
+      "awam": {
+        "soal": "How much is a house in Yogyakarta worth?",
+        "peran": "I prepared the data and built three of the price models.",
+        "gambar": 0,
+        "hasil": [
+          "Enter a home's size, rooms and location, and the app gives a rough price.",
+          "Land size and building size influence the price the most.",
+          "On average, estimates were off by about IDR 590 million, and by more for expensive homes. Treat the result as a starting point."
+        ]
+      }
     },
     {
       "id": "payung",
@@ -178,7 +188,17 @@ const data = {
       "poinCV": [
         "Wrote the Perceptron model code to predict rain on imbalanced data (8.5% rainy days).",
         "In the team project, class weighting reached recall 0.807 and balanced accuracy 0.827 in cross-validation."
-      ]
+      ],
+      "awam": {
+        "soal": "Should you take an umbrella tomorrow?",
+        "peran": "I wrote the code for the rain model.",
+        "gambar": 2,
+        "hasil": [
+          "The model catches about 8 out of 10 rainy days.",
+          "The trade-off: many of its umbrella warnings turn out to be dry days.",
+          "Afternoon humidity was the strongest sign of rain the next day."
+        ]
+      }
     }
   ],
   "lain": [
@@ -188,14 +208,16 @@ const data = {
       "bidang": [
         "analis",
         "ai"
-      ]
+      ],
+      "awam": "A group paper on how students can meet their daily nutrition needs at the lowest cost."
     },
     {
       "judul": "Smart Traffic Prototype, Surakarta",
       "isi": "Research project linking CCTV vehicle detection (YOLOv8s), a road graph and maximum-flow analysis.",
       "bidang": [
         "ai"
-      ]
+      ],
+      "awam": "A research project that uses CCTV to detect vehicles and estimates how much traffic the road network can carry."
     },
     {
       "judul": "Surakarta Population Growth Modelling",
@@ -203,19 +225,22 @@ const data = {
       "bidang": [
         "analis",
         "ai"
-      ]
+      ],
+      "awam": "A group study of how Surakarta's population is growing, comparing two ways of projecting it."
     },
     {
       "judul": "Rubber Production Forecasting",
       "isi": "Time series analysis of Indonesian rubber plantation production, comparing forecasting methods.",
       "bidang": [
         "analis"
-      ]
+      ],
+      "awam": "A comparison of ways to forecast Indonesian rubber plantation output."
     },
     {
       "judul": "Rice Production Modelling",
       "isi": "Research presentation using a system of differential equations.",
-      "bidang": []
+      "bidang": [],
+      "awam": "A research presentation on how rice production changes over time."
     }
   ]
 };

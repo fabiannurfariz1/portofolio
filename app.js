@@ -23,19 +23,20 @@ function tampil() {
     .filter((x) => !aktif || x.bidang.includes(aktif))
     .map((x) => `<article>
       <h2>${x.judul}</h2>
-      <p class="meta">${x.tim}. My role: ${x.peran}</p>
-      <p>${x.masalah}</p>
-      ${gambar(x.bukti[0])}
-      ${daftar(x.hasil)}
-      <details><summary>Process, limitations and more evidence</summary>
-        ${daftar(x.proses)}<p>${x.keterbatasan}</p>${x.bukti.slice(1).map(gambar).join("")}
-      </details>
-      <p>${x.alat.join(", ")}</p>
+      <p class="meta">${x.tim}. ${x.awam.peran}</p>
+      <p><b>${x.awam.soal}</b></p>
+      ${gambar(x.bukti[x.awam.gambar])}
+      ${daftar(x.awam.hasil)}
       <p>${[["demo", "Try the demo"], ["kode", "View code"]].filter(([k]) => x.tautan[k]).map(([k, t]) => `<a class="tombol" href="${x.tautan[k]}">${t}</a>`).join(" ")}</p>
+      <details><summary>Technical details</summary>
+        <p>My role: ${x.peran}</p><p>${x.masalah}</p>
+        ${daftar(x.proses)}${daftar(x.hasil)}<p>${x.keterbatasan}</p><p>Tools: ${x.alat.join(", ")}</p>
+        ${x.bukti.filter((b, n) => n !== x.awam.gambar).map(gambar).join("")}
+      </details>
     </article>`).join("");
 }
 el("tentang").innerHTML = `<h2>About me</h2>${p.tentang.map((t) => `<p>${t}</p>`).join("")}`;
-el("lain").innerHTML = `<article><h2>More work</h2>${data.lain.map((w) => `<p><b>${w.judul}</b><br>${w.isi}</p>`).join("")}</article>
+el("lain").innerHTML = `<article><h2>More work</h2>${data.lain.map((w) => `<p><b>${w.judul}</b><br>${w.awam}</p>`).join("")}</article>
   <article><h2>Education and activities</h2>
   <p>${p.pendidikan}, ${p.masa}</p><p class="meta">Relevant courses: ${p.matakuliah.join(", ")}</p>
   ${p.organisasi.map((o) => `<p><b>${o.peran}, ${o.nama}</b> (${o.periode})<br>${o.poin}</p>`).join("")}
