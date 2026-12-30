@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="id">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -19,11 +19,11 @@ p,ul{margin:4px 0}
 <body>
 <main>
   <div id="atur">
-    <select id="pilih" aria-label="Bidang"></select>
+    <select id="pilih" aria-label="Focus"></select>
     <input id="email" type="email" placeholder="Email">
-    <input id="hp" placeholder="Nomor HP (tidak disimpan)">
-    <button onclick="print()">Simpan PDF</button>
-    <a href="index.html">Kembali</a>
+    <input id="hp" placeholder="Phone number (not saved)">
+    <button onclick="print()">Save as PDF</button>
+    <a href="index.html">Back</a>
   </div>
   <div id="cv"></div>
 </main>
@@ -38,11 +38,12 @@ function buat() {
   const proyek = b.urutan.map((id) => data.proyek.find((x) => x.id === id));
   const kontak = [p.kota, $("email").value, $("hp").value, p.github].filter(Boolean).map(aman).join(" | ");
   $("cv").innerHTML = `<h1>${p.nama}</h1><p>${kontak}</p><p>${b.ringkasan}</p>
-    <h2>Pendidikan</h2><p><b>${p.pendidikan}</b>, ${p.masa}<br>IPK ${p.ipk}<br>Mata kuliah relevan: ${p.matakuliah.join(", ")}</p>
-    <h2>Proyek</h2>${proyek.map((x) => `<p><b>${x.judul}</b><br>${x.tim}</p><ul>${x.poinCV.map((t) => `<li>${t}</li>`).join("")}</ul>`).join("")}
-    <h2>Organisasi</h2>${p.organisasi.map((o) => `<p><b>${o.peran}, ${o.nama}</b> (${o.periode})</p><ul><li>${o.poin}</li></ul>`).join("")}
-    <h2>Pelatihan</h2><p>${p.pelatihan.join(", ")}</p>
-    <h2>Keterampilan</h2><p>Teknis: ${b.skill.join(", ")}<br>Bahasa: ${p.bahasa}</p>`;
+    <h2>Education</h2><p><b>${p.pendidikan}</b>, ${p.masa}<br>GPA ${p.ipk}<br>Relevant courses: ${p.matakuliah.join(", ")}</p>
+    <h2>Projects</h2>${proyek.map((x) => `<p><b>${x.judul}</b><br>${x.tim}</p><ul>${x.poinCV.map((t) => `<li>${t}</li>`).join("")}</ul>`).join("")}
+    <h2>Additional work</h2><ul>${data.lain.filter((w) => w.bidang.includes($("pilih").value)).slice(0, 3).map((w) => `<li><b>${w.judul}.</b> ${w.isi}</li>`).join("")}</ul>
+    <h2>Organisation</h2>${p.organisasi.map((o) => `<p><b>${o.peran}, ${o.nama}</b> (${o.periode})</p><ul><li>${o.poin}</li></ul>`).join("")}
+    <h2>Training</h2><p>${p.pelatihan.join(", ")}</p>
+    <h2>Skills</h2><p>Technical: ${b.skill.join(", ")}<br>Languages: ${p.bahasa}</p>`;
 }
 ["pilih", "email", "hp"].forEach((id) => ($(id).oninput = buat));
 buat();

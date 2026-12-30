@@ -1,38 +1,43 @@
-// Semua isi portofolio dan CV ada di file ini.
+// All portfolio and CV content lives in this file.
 const data = {
   "profil": {
     "nama": "Fabian Nur Fariz",
     "email": "fabiannurfariz1@gmail.com",
     "github": "https://github.com/fabiannurfariz1",
-    "ringkasan": "Mahasiswa S1 Matematika UNS angkatan 2024 yang tertarik pada teknologi, AI, dan analisis data. Terbiasa bekerja dalam tim untuk memahami masalah dan menentukan solusinya.",
-    "pendidikan": "S1 Matematika, FMIPA Universitas Sebelas Maret",
-    "kota": "Bekasi",
-    "masa": "2024–2028 (perkiraan)",
-    "ipk": "3,21/4,00",
+    "ringkasan": "Mathematics undergraduate turning real questions into data and AI projects.",
+    "pendidikan": "Undergraduate in Mathematics, Universitas Sebelas Maret (UNS)",
+    "kota": "Bekasi, Indonesia",
+    "masa": "2024–2028 (expected)",
+    "ipk": "3.21/4.00",
     "matakuliah": [
-      "Data Sains",
-      "Pemrograman dengan Python",
-      "Logika Himpunan",
-      "Pemodelan Matematika",
-      "Matematika Peramalan"
+      "Data Science",
+      "Python Programming",
+      "Logic and Set Theory",
+      "Mathematical Modelling",
+      "Forecasting Mathematics"
     ],
     "organisasi": [
       {
         "nama": "Tenka Community",
         "peran": "Event Organizer",
         "periode": "2025",
-        "poin": "Merencanakan dan menjalankan rangkaian acara bertema Jepang sepanjang 2025."
+        "poin": "Planned and ran Japanese pop-culture events throughout 2025."
       }
     ],
     "pelatihan": [
-      "Future Leader School UNS"
+      "Future Leader School, UNS"
     ],
-    "bahasa": "Indonesia; Inggris (memahami cukup baik); Jepang (mulai belajar)"
+    "bahasa": "Indonesian; English (good comprehension); Japanese (beginner)",
+    "tentang": [
+      "I'm Fabian Nur Fariz, a Mathematics undergraduate at Universitas Sebelas Maret (class of 2024) with a strong pull towards technology, AI and data analysis. What is a house in Yogyakarta worth? Should you carry an umbrella tomorrow? I like taking questions like these apart with a mathematician's habits: define the problem, build a model, test it honestly, and say where it fails.",
+      "My work spans machine learning, mathematical modelling, forecasting and optimisation. That range lets me look at one problem from several angles instead of reaching for the same tool every time.",
+      "I'm a team player who works towards clear solutions, in research projects as well as in organising events. Outside mathematics, I'm learning Japanese."
+    ]
   },
   "bidang": {
     "analis": {
       "nama": "Data Analyst",
-      "ringkasan": "Mahasiswa S1 Matematika UNS angkatan 2024 yang tertarik pada analisis data. Terbiasa bekerja dalam tim menyiapkan data, membandingkan model, dan menentukan solusi dari hasilnya.",
+      "ringkasan": "Aspiring Data Analyst with a mathematics foundation: preparing data, comparing models and turning results into decisions.",
       "urutan": [
         "harga-rumah",
         "payung"
@@ -47,7 +52,7 @@ const data = {
     },
     "ai": {
       "nama": "AI / Machine Learning",
-      "ringkasan": "Mahasiswa S1 Matematika UNS angkatan 2024 yang tertarik pada AI. Dalam proyek tim, menulis kode model Perceptron dan membangun model regresi.",
+      "ringkasan": "Aspiring AI / Machine Learning practitioner who has written Perceptron code and built regression models in team projects.",
       "urutan": [
         "payung",
         "harga-rumah"
@@ -69,24 +74,24 @@ const data = {
         "analis",
         "ai"
       ],
-      "status": "selesai",
-      "tim": "Proyek kelompok, 6 orang",
-      "peran": "Menyiapkan data pemodelan (pembagian latih/uji, imputasi) serta membangun Linear Regression, Gradient Boosting, dan XGBoost.",
-      "ringkasan": "Perkiraan harga penawaran rumah di DI Yogyakarta lewat aplikasi web.",
-      "masalah": "Penentuan harga rumah sering subjektif, sementara harga di data berkisar dari Rp130 juta sampai Rp42,1 miliar.",
+      "status": "completed",
+      "tim": "Team project, 6 members",
+      "peran": "Prepared the modelling data (train/test split, imputation) and built the Linear Regression, Gradient Boosting and XGBoost models.",
+      "ringkasan": "Asking-price estimates for houses in Yogyakarta through a web app.",
+      "masalah": "House pricing is often subjective, and prices in the data range from IDR 130 million to IDR 42.1 billion.",
       "proses": [
-        "Membersihkan 2.048 baris iklan rumah123.com (Maret sampai Mei 2024) menjadi 1.579 observasi",
-        "Analisis eksploratif, one-hot encoding, dan transformasi logaritmik pada harga",
-        "Membandingkan enam algoritma regresi dengan RandomizedSearchCV (25 iterasi, 5-fold)",
-        "Menganalisis overfitting dan Permutation Importance",
-        "Memasang model XGBoost ke aplikasi Streamlit"
+        "Cleaned 2,048 rumah123.com listings (March to May 2024) into 1,579 observations",
+        "Exploratory analysis, one-hot encoding and log transformation of price",
+        "Compared six regression algorithms with RandomizedSearchCV (25 iterations, 5-fold)",
+        "Analysed overfitting and permutation importance",
+        "Deployed the XGBoost model as a Streamlit app"
       ],
       "hasil": [
-        "XGBoost dipilih: RMSLE validasi silang 0,353",
-        "Pada data uji: R² 0,634, MAE sekitar Rp587 juta, MAPE 24,7%",
-        "Luas tanah dan luas bangunan paling berpengaruh"
+        "XGBoost selected: cross-validation RMSLE 0.353",
+        "Test set: R² 0.634, MAE about IDR 587 million, MAPE 24.7%",
+        "Land area and building area matter most"
       ],
-      "keterbatasan": "Memakai harga iklan, bukan harga transaksi. Unggul sangat tipis dari Random Forest (0,354) dan kurang akurat untuk rumah di atas Rp5 miliar.",
+      "keterbatasan": "Uses listing prices, not transaction prices. The lead over Random Forest (0.354) is very small, and accuracy drops for houses above IDR 5 billion.",
       "alat": [
         "Python",
         "pandas",
@@ -100,15 +105,15 @@ const data = {
       "bukti": [
         {
           "gambar": "gambar/rumah-aplikasi-streamlit.png",
-          "keterangan": "Aplikasi estimasi harga"
+          "keterangan": "Price estimation app"
         },
         {
           "gambar": "gambar/rumah-harga-per-kabupaten.png",
-          "keterangan": "Sebaran harga per kabupaten/kota"
+          "keterangan": "Price distribution by regency/city"
         },
         {
           "gambar": "gambar/rumah-korelasi.png",
-          "keterangan": "Luas bangunan berkorelasi paling kuat dengan harga (0,73)"
+          "keterangan": "Building area has the strongest correlation with price (0.73)"
         }
       ],
       "tautan": {
@@ -116,8 +121,8 @@ const data = {
         "kode": "https://github.com/yasminriyantika-boop/prediksi-harga-rumah-yogyakarta-final"
       },
       "poinCV": [
-        "Membangun model Linear Regression, Gradient Boosting, dan XGBoost untuk prediksi harga rumah di DI Yogyakarta (1.579 observasi).",
-        "XGBoost terpilih sebagai model akhir tim dengan RMSLE validasi silang 0,353 dan R² uji 0,634."
+        "Built Linear Regression, Gradient Boosting and XGBoost models to predict house prices in Yogyakarta (1,579 observations).",
+        "The team selected XGBoost as the final model: cross-validation RMSLE 0.353, test R² 0.634."
       ]
     },
     {
@@ -127,24 +132,24 @@ const data = {
         "analis",
         "ai"
       ],
-      "status": "analisis selesai, aplikasi masih rancangan",
-      "tim": "Proyek kelompok, 5 orang",
-      "peran": "Menulis kode model Perceptron.",
-      "ringkasan": "Menentukan apakah besok hujan, lalu menyarankan perlu tidaknya membawa payung.",
-      "masalah": "Hanya 8,5% hari yang diikuti hujan. Model yang selalu menebak tidak hujan berakurasi 91,5% tanpa mendeteksi satu pun hari hujan.",
+      "status": "analysis completed, app is a design",
+      "tim": "Team project, 5 members",
+      "peran": "Wrote the Perceptron model code.",
+      "ringkasan": "Decides whether it will rain tomorrow and advises on taking an umbrella.",
+      "masalah": "Only 8.5% of days were followed by rain. A model that always says no rain scores 91.5% accuracy without detecting a single rainy day.",
       "proses": [
-        "Membersihkan 761 catatan cuaca harian menjadi 757 observasi",
-        "Membuat fitur dPressure dan RentangSuhu, lalu standardisasi memakai statistik data latih",
-        "Membandingkan Perceptron standar, Pocket, dan Pocket dengan pembobotan kelas",
-        "Menguji dengan validasi silang 5-fold (20 ulangan) dan pembagian berdasarkan waktu",
-        "Merancang arsitektur dan wireframe aplikasi"
+        "Cleaned 761 daily weather records into 757 observations",
+        "Engineered pressure-change and temperature-range features, standardised with training statistics",
+        "Compared standard, Pocket and class-weighted Pocket Perceptrons",
+        "Tested with 5-fold cross-validation (20 repeats) and a time-based split",
+        "Designed the app architecture and wireframes"
       ],
       "hasil": [
-        "Validasi silang: recall 0,807 ± 0,119, akurasi seimbang 0,827 ± 0,057, F1 0,471 ± 0,071",
-        "Uji kronologis: recall 0,857, akurasi seimbang 0,878",
-        "Kelembapan pukul 15.00 paling dominan (bobot ternormalisasi 0,824)"
+        "Cross-validation: recall 0.807 ± 0.119, balanced accuracy 0.827 ± 0.057, F1 0.471 ± 0.071",
+        "Chronological test: recall 0.857, balanced accuracy 0.878",
+        "3 p.m. humidity is the dominant feature (normalised weight 0.824)"
       ],
-      "keterbatasan": "Presisi 0,336: sekitar satu dari tiga saran membawa payung diikuti hujan. Data hanya dari satu stasiun selama sekitar dua tahun.",
+      "keterbatasan": "Precision is 0.336: about one in three umbrella suggestions is followed by rain. Data comes from a single station over about two years.",
       "alat": [
         "Python",
         "NumPy",
@@ -155,15 +160,15 @@ const data = {
       "bukti": [
         {
           "gambar": "gambar/hujan-matriks-konfusi.png",
-          "keterangan": "Data uji acak: 10 dari 13 hari hujan terdeteksi, 14 alarm palsu"
+          "keterangan": "Random test set: 10 of 13 rainy days detected, 14 false alarms"
         },
         {
           "gambar": "gambar/hujan-bobot-fitur.png",
-          "keterangan": "Bobot tiap variabel cuaca"
+          "keterangan": "Weight of each weather variable"
         },
         {
           "gambar": "gambar/hujan-rancangan-aplikasi.png",
-          "keterangan": "Rancangan tiga layar, belum menjadi aplikasi"
+          "keterangan": "Three-screen design, not yet a built app"
         }
       ],
       "tautan": {
@@ -171,9 +176,46 @@ const data = {
         "kode": ""
       },
       "poinCV": [
-        "Menulis kode model Perceptron untuk prediksi hujan pada data yang tidak seimbang (8,5% hari hujan).",
-        "Dalam proyek tim, pembobotan kelas menghasilkan recall 0,807 dan akurasi seimbang 0,827 pada validasi silang."
+        "Wrote the Perceptron model code to predict rain on imbalanced data (8.5% rainy days).",
+        "In the team project, class weighting reached recall 0.807 and balanced accuracy 0.827 in cross-validation."
       ]
+    }
+  ],
+  "lain": [
+    {
+      "judul": "Student Food Budget Optimisation",
+      "isi": "Group paper using linear programming (two-phase Simplex) on 12 food items with Surakarta prices, checked with SciPy.",
+      "bidang": [
+        "analis",
+        "ai"
+      ]
+    },
+    {
+      "judul": "Smart Traffic Prototype, Surakarta",
+      "isi": "Research project linking CCTV vehicle detection (YOLOv8s), a road graph and maximum-flow analysis.",
+      "bidang": [
+        "ai"
+      ]
+    },
+    {
+      "judul": "Surakarta Population Growth Modelling",
+      "isi": "Group study comparing exponential and logistic models on 2019–2025 data, evaluated with MAPE.",
+      "bidang": [
+        "analis",
+        "ai"
+      ]
+    },
+    {
+      "judul": "Rubber Production Forecasting",
+      "isi": "Time series analysis of Indonesian rubber plantation production, comparing forecasting methods.",
+      "bidang": [
+        "analis"
+      ]
+    },
+    {
+      "judul": "Rice Production Modelling",
+      "isi": "Research presentation using a system of differential equations.",
+      "bidang": []
     }
   ]
 };
