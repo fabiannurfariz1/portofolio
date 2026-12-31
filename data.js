@@ -1,12 +1,18 @@
 // All portfolio and CV content lives in this file.
+// Edit text or fill in empty "" fields (such as linkedin, ketersediaan, or tautan)
+// while keeping quotes and commas valid.
 const data = {
   "profil": {
     "nama": "Fabian Nur Fariz",
     "email": "fabiannurfariz1@gmail.com",
     "github": "https://github.com/fabiannurfariz1",
+    "linkedin": "https://www.linkedin.com/in/fabian-nur-fariz",
+    "instagram": "https://www.instagram.com/otoshiro.o",
+    "foto": "gambar/profil-fabian.jpg",
+    "ketersediaan": "Open to Data Analyst / AI-ML internships (2026)",
     "ringkasan": "Mathematics undergraduate turning real questions into data and AI projects.",
     "pendidikan": "Undergraduate in Mathematics, Universitas Sebelas Maret (UNS)",
-    "kota": "Bekasi, Indonesia",
+    "kota": "Surakarta, Jawa Tengah",
     "masa": "2024–2028 (expected)",
     "ipk": "3.21/4.00",
     "matakuliah": [
@@ -28,6 +34,7 @@ const data = {
       "Future Leader School, UNS (Sep – Dec 2024)"
     ],
     "bahasa": "Indonesian; English (good comprehension); Japanese (beginner)",
+    "tentangCV": "Mathematics undergraduate at Universitas Sebelas Maret (class of 2024) working across machine learning, mathematical modelling, forecasting, and optimisation. I approach problems by defining them clearly, testing models honestly, and stating where they fail—both in team research and event organising.",
     "tentang": [
       "I'm Fabian Nur Fariz, a Mathematics undergraduate at Universitas Sebelas Maret (class of 2024) with a strong pull towards technology, AI and data analysis. What is a house in Yogyakarta worth? Should you carry an umbrella tomorrow? I like taking questions like these apart with a mathematician's habits: define the problem, build a model, test it honestly, and say where it fails.",
       "My work spans machine learning, mathematical modelling, forecasting and optimisation. That range lets me look at one problem from several angles instead of reaching for the same tool every time.",
@@ -39,8 +46,7 @@ const data = {
       "nama": "Data Analyst",
       "ringkasan": "Aspiring Data Analyst with a mathematics foundation: preparing data, comparing models and turning results into decisions.",
       "urutan": [
-        "harga-rumah",
-        "payung"
+        "harga-rumah"
       ],
       "skill": [
         "Python",
@@ -54,8 +60,7 @@ const data = {
       "nama": "AI / Machine Learning",
       "ringkasan": "Aspiring AI / Machine Learning practitioner who has coded a rain prediction model and built price estimation models in team projects.",
       "urutan": [
-        "payung",
-        "harga-rumah"
+        "payung"
       ],
       "skill": [
         "Python",
@@ -71,10 +76,15 @@ const data = {
       "id": "harga-rumah",
       "judul": "Yogyakarta House Price Prediction Using Machine Learning",
       "bidang": [
-        "analis",
-        "ai"
+        "analis"
       ],
       "status": "completed",
+      "sorotan": [
+        "1,579 listings",
+        "XGBoost",
+        "CV RMSLE 0.353",
+        "Test R² 0.634"
+      ],
       "tim": "Team project, 6 members",
       "peran": "Prepared the modelling data (train/test split, imputation) and built the Linear Regression, Gradient Boosting and XGBoost models.",
       "ringkasan": "Asking-price estimates for houses in Yogyakarta through a web app.",
@@ -117,8 +127,8 @@ const data = {
         }
       ],
       "tautan": {
-        "demo": "https://prediksi-harga-rumah-yogyakarta-final-tqx5yqcpdnztrnjq7h9dzx.streamlit.app/",
-        "kode": "https://github.com/yasminriyantika-boop/prediksi-harga-rumah-yogyakarta-final"
+        "demo": "",
+        "kode": ""
       },
       "poinCV": [
         "Built Linear Regression, Gradient Boosting and XGBoost models to predict house prices in Yogyakarta (1,579 observations).",
@@ -139,10 +149,15 @@ const data = {
       "id": "payung",
       "judul": "Weather Prediction and Umbrella Recommendation Using Perceptron",
       "bidang": [
-        "analis",
         "ai"
       ],
       "status": "analysis completed, app is a design",
+      "sorotan": [
+        "757 days",
+        "Pocket Perceptron",
+        "CV Recall 80.7%",
+        "Balanced Acc 82.7%"
+      ],
       "tim": "Team project, 5 members",
       "peran": "Wrote the Perceptron model code.",
       "ringkasan": "Decides whether it will rain tomorrow and advises on taking an umbrella.",
@@ -209,7 +224,8 @@ const data = {
         "analis",
         "ai"
       ],
-      "awam": "A group paper on how students can meet their daily nutrition needs at the lowest cost."
+      "awam": "A group paper on how students can meet their daily nutrition needs at the lowest cost.",
+      "tautan": "" // Optional: paste link to paper, slides, or repository
     },
     {
       "judul": "Smart Traffic Prototype, Surakarta",
@@ -217,7 +233,8 @@ const data = {
       "bidang": [
         "ai"
       ],
-      "awam": "A research project that uses CCTV to detect vehicles and estimates how much traffic the road network can carry."
+      "awam": "A research project that uses CCTV to detect vehicles and estimates how much traffic the road network can carry.",
+      "tautan": ""
     },
     {
       "judul": "Surakarta Population Growth Modelling",
@@ -226,21 +243,90 @@ const data = {
         "analis",
         "ai"
       ],
-      "awam": "A group study of how Surakarta's population is growing, comparing two ways of projecting it."
+      "awam": "A group study of how Surakarta's population is growing, comparing two ways of projecting it.",
+      "tautan": ""
+    }
+  ],
+  "pilar": [
+    {
+      "kode": "01",
+      "judul": "Mathematical Modelling & Optimisation",
+      "isi": "Formulating real constraints into linear programming (two-phase Simplex), exponential/logistic growth models, and maximum-flow road networks.",
+      "fokus": "analis",
+      "target": "#more-work",
+      "aksi": "Explore modelling studies"
     },
     {
-      "judul": "Rubber Production Forecasting",
-      "isi": "Time series analysis of Indonesian rubber plantation production, comparing forecasting methods.",
-      "bidang": [
-        "analis"
-      ],
-      "awam": "A comparison of ways to forecast Indonesian rubber plantation output."
+      "kode": "02",
+      "judul": "Exploratory & Statistical Data Analysis",
+      "isi": "Cleaning noisy real-world listings, handling right-skewed distributions safely without leakage, and isolating true value drivers.",
+      "fokus": "analis",
+      "target": "#proyek-section",
+      "aksi": "Filter Data Analyst case study"
     },
     {
-      "judul": "Rice Production Modelling",
-      "isi": "Research presentation using a system of differential equations.",
-      "bidang": [],
-      "awam": "A research presentation on how rice production changes over time."
+      "kode": "03",
+      "judul": "Machine Learning & Honest Evaluation",
+      "isi": "Coding class-weighted Pocket Perceptron from scratch for imbalanced data and benchmarking tree ensembles with explicit limitation analysis.",
+      "fokus": "ai",
+      "target": "#proyek-section",
+      "aksi": "Filter AI / ML case study"
+    },
+    {
+      "kode": "04",
+      "judul": "Collaborative Team Execution",
+      "isi": "Delivering 5–6 member quantitative research projects and planning Japanese pop-culture events at Tenka Community.",
+      "fokus": "",
+      "target": "#journey-section",
+      "aksi": "View journey & activities"
+    }
+  ],
+  "alurKerja": [
+    {
+      "langkah": "01",
+      "judul": "Define the Question",
+      "isi": "Translate everyday decisions (house value, tomorrow's rain risk) into clear mathematical targets."
+    },
+    {
+      "langkah": "02",
+      "judul": "Clean & Engineer",
+      "isi": "Filter invalid observations, impute using training statistics only, and derive domain features."
+    },
+    {
+      "langkah": "03",
+      "judul": "Validate Honestly",
+      "isi": "Test against baselines using stratified cross-validation, chronological splits, and overfitting checks."
+    },
+    {
+      "langkah": "04",
+      "judul": "State Limits & Ship",
+      "isi": "Document where precision or high-price accuracy drops, and package models into usable interfaces."
+    }
+  ],
+  "perjalanan": [
+    {
+      "periode": "2024 – Present",
+      "judul": "Undergraduate in Mathematics · Universitas Sebelas Maret (UNS)",
+      "kategori": "Academic Foundation",
+      "isi": "Building core rigor in Data Science, Python Programming, Logic and Set Theory, Mathematical Modelling, and Forecasting Mathematics (GPA 3.21/4.00)."
+    },
+    {
+      "periode": "Sep – Dec 2024",
+      "judul": "Future Leader School, UNS",
+      "kategori": "Leadership Training",
+      "isi": "Completed structured student leadership and collaborative problem-solving training."
+    },
+    {
+      "periode": "2025",
+      "judul": "Event Organizer · Tenka Community",
+      "kategori": "Organization & Teamwork",
+      "isi": "Planned and ran Japanese pop-culture events throughout 2025, coordinating team roles and on-ground execution."
+    },
+    {
+      "periode": "2025 – 2026",
+      "judul": "Applied Data Analysis, Optimization & AI Case Studies",
+      "kategori": "Research & Modelling",
+      "isi": "Built Yogyakarta house-price regression models (1,579 listings), coded a class-weighted Pocket Perceptron for rain prediction (757 days), and co-authored Simplex, YOLOv8 max-flow, and population growth studies."
     }
   ]
 };

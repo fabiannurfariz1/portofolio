@@ -1,52 +1,35 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>CV Fabian Nur Fariz</title>
-<style>
-body{margin:0;background:#fff;color:#000;font:11pt/1.45 Arial,sans-serif}
-main{max-width:720px;margin:auto;padding:20px}
-#atur{display:flex;flex-wrap:wrap;gap:8px;padding-bottom:16px;border-bottom:1px solid #999}
-input,select,button{font:inherit;padding:6px}
-h1{margin:12px 0 0;font-size:20pt}
-h2{font-size:12pt;border-bottom:1px solid #000;margin:14px 0 6px}
-p,ul{margin:4px 0}
-@page{margin:16mm}
-@media print{#atur{display:none}main{padding:0;max-width:none}}
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Curriculum Vitae of Fabian Nur Fariz — Mathematics undergraduate at Universitas Sebelas Maret.">
+  <title>CV — Fabian Nur Fariz</title>
+  <link rel="stylesheet" href="styles.css?v=20261231x">
 </head>
-<body>
-<main>
-  <div id="atur">
-    <select id="pilih" aria-label="Focus"></select>
-    <input id="email" type="email" placeholder="Email">
-    <input id="hp" placeholder="Phone number (not saved)">
-    <button onclick="print()">Save as PDF</button>
-    <a href="index.html">Back</a>
+<body class="cv-page">
+  <div class="container cv-container">
+    <nav class="cv-toolbar no-print" aria-label="CV controls">
+      <div class="cv-toolbar-left">
+        <a id="cv-back" class="btn-secondary" href="index.html">&larr; Back to Portfolio</a>
+        <div id="cv-bidang" class="role-tabs" role="group" aria-label="CV role focus"></div>
+      </div>
+      <button id="cv-print-btn" class="btn-primary" type="button">Print / Save as PDF</button>
+    </nav>
+
+    <main id="cv-root" class="cv-sheet">
+      <header id="cv-header" class="cv-header"></header>
+      <section id="cv-summary" class="cv-section"></section>
+      <section id="cv-about" class="cv-section"></section>
+      <section id="cv-education" class="cv-section"></section>
+      <section id="cv-skills" class="cv-section"></section>
+      <section id="cv-projects" class="cv-section"></section>
+      <section id="cv-other" class="cv-section"></section>
+      <section id="cv-activities" class="cv-section"></section>
+    </main>
   </div>
-  <div id="cv"></div>
-</main>
-<script src="data.js"></script>
-<script>
-const $ = (id) => document.getElementById(id), p = data.profil;
-$("pilih").innerHTML = Object.entries(data.bidang).map(([k, v]) => `<option value="${k}">${v.nama}</option>`).join("");
-$("email").value = p.email;
-const aman = (t) => t.replace(/</g, "&lt;");
-function buat() {
-  const b = data.bidang[$("pilih").value];
-  const proyek = b.urutan.map((id) => data.proyek.find((x) => x.id === id));
-  const kontak = [p.kota, $("email").value, $("hp").value, p.github].filter(Boolean).map(aman).join(" | ");
-  $("cv").innerHTML = `<h1>${p.nama}</h1><p>${kontak}</p><p>${b.ringkasan}</p>
-    <h2>Education</h2><p><b>${p.pendidikan}</b>, ${p.masa}<br>GPA ${p.ipk}<br>Relevant courses: ${p.matakuliah.join(", ")}</p>
-    <h2>Projects</h2>${proyek.map((x) => `<p><b>${x.judul}</b><br>${x.tim}</p><ul>${x.poinCV.map((t) => `<li>${t}</li>`).join("")}</ul>`).join("")}
-    <h2>Additional work</h2><ul>${data.lain.filter((w) => w.bidang.includes($("pilih").value)).slice(0, 3).map((w) => `<li><b>${w.judul}.</b> ${w.isi}</li>`).join("")}</ul>
-    <h2>Organisation</h2>${p.organisasi.map((o) => `<p><b>${o.peran}, ${o.nama}</b> (${o.periode})</p><ul><li>${o.poin}</li></ul>`).join("")}
-    <h2>Training</h2><p>${p.pelatihan.join(", ")}</p>
-    <h2>Skills</h2><p>Technical: ${b.skill.join(", ")}<br>Languages: ${p.bahasa}</p>`;
-}
-["pilih", "email", "hp"].forEach((id) => ($(id).oninput = buat));
-buat();
-</script>
+
+  <script src="data.js?v=20261231r"></script>
+  <script src="cv.js?v=20261231r"></script>
 </body>
 </html>
