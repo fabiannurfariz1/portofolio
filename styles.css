@@ -224,9 +224,25 @@ select:focus-visible {
   margin-bottom: 1.75rem;
   border-radius: 999px;
   background: transparent;
-  border: none;
+  border: 1px solid transparent;
   box-shadow: none;
   pointer-events: none;
+  transition:
+    background-color 0.32s ease,
+    border-color 0.32s ease,
+    box-shadow 0.32s ease,
+    backdrop-filter 0.32s ease;
+}
+
+/* Frosted bar appears only after the page is scrolled; at the very top the nav floats freely */
+.pill-nav.is-scrolled {
+  background: rgba(8, 17, 32, 0.82);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-color: rgba(56, 189, 248, 0.26);
+  box-shadow:
+    0 14px 36px rgba(2, 6, 23, 0.58),
+    inset 0 1px 0 rgba(255, 255, 255, 0.06);
 }
 
 /* Floating nav: no bar background; each control floats on its own and stays legible over content */

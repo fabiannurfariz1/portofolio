@@ -1680,6 +1680,19 @@
 
   initMathCanvas();
 
+  // Navbar frosted background appears only after scrolling (floating at the very top)
+  const initNavScrollState = () => {
+    const nav = el("pill-nav");
+    if (!nav || !nav.classList || typeof window === "undefined" || !window.addEventListener) return;
+    const update = () => {
+      const y = Number(window.scrollY || window.pageYOffset) || 0;
+      if (y > 24) nav.classList.add("is-scrolled");
+      else nav.classList.remove("is-scrolled");
+    };
+    window.addEventListener("scroll", update, { passive: true });
+    update();
+  };
+
   // Pop-up entrance animation per section/card (progressive enhancement; content stays visible without JS/IO)
   const initPopAnimations = () => {
     if (typeof window === "undefined" || typeof document === "undefined") return;
@@ -2028,6 +2041,7 @@
     window.addEventListener("hashchange", tampil);
   }
 
+  initNavScrollState();
   initPopAnimations();
   tampil();
   initActiveNavObserver();
