@@ -4,118 +4,115 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="Portfolio of Fabian Nur Fariz — Mathematics undergraduate at Universitas Sebelas Maret focusing on Data Analysis and AI / Machine Learning.">
-  <title>Fabian Nur Fariz — Math, Data &amp; AI Portfolio</title>
-  <link rel="stylesheet" href="styles.css?v=20270101b">
+  <title>Fabian Nur Fariz — Mathematics, Data &amp; AI</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&amp;family=IBM+Plex+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css?v=20270101b2">
 </head>
 <body class="dark-dashboard">
   <a class="skip-link" href="#konten-utama">Skip to main content</a>
 
   <div class="ambient-backdrop no-print" aria-hidden="true">
-    <div class="ambient-orb orb-teal"></div>
-    <div class="ambient-orb orb-sky"></div>
-    <div class="ambient-contour"></div>
+    <div class="math-grid-plane"></div>
     <canvas id="math-canvas" class="math-canvas"></canvas>
   </div>
 
   <div class="container">
-    <nav id="pill-nav" class="pill-nav no-print" aria-label="Section navigation">
+    <nav id="pill-nav" class="top-nav no-print" aria-label="Section navigation">
       <div class="nav-top-row">
         <a class="nav-brand" href="#hero-section">
-          <span class="brand-monogram" aria-hidden="true">FN</span>
-          <span class="brand-meta">
-            <strong>Fabian Nur Fariz</strong>
-            <small>Math &middot; Data &middot; AI</small>
-          </span>
+          <span class="brand-mark" aria-hidden="true">FN</span>
+          <span class="brand-wordmark">Fabian Nur Fariz</span>
+          <span class="brand-tag">Math &middot; Data &middot; AI</span>
         </a>
 
         <div class="nav-mobile-actions">
-          <a id="nav-cv-link-mobile" class="pill-nav-cv pill-nav-cv-mobile" href="cv.html">CV</a>
+          <a id="nav-cv-link-mobile" class="btn-primary btn-nav" href="cv.html">View CV</a>
           <button id="nav-menu-toggle" class="nav-menu-toggle" type="button" aria-expanded="false" aria-controls="nav-drawer" aria-label="Open navigation menu">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg>
           </button>
         </div>
       </div>
 
       <div id="nav-drawer" class="nav-drawer">
-        <div class="pill-nav-links" id="pill-nav-links">
+        <div class="nav-links" id="pill-nav-links">
           <a href="#pillars-section" data-nav-sec="pillars-section">Pillars</a>
-          <a href="#proyek-section" data-nav-sec="proyek-section">Case Studies</a>
-          <a href="#journey-section" data-nav-sec="journey-section">Method &amp; Journey</a>
-          <a href="#more-work" data-nav-sec="more-work">More Work</a>
+          <a href="#proyek-section" data-nav-sec="proyek-section">Case studies</a>
+          <a href="#journey-section" data-nav-sec="journey-section">Method &amp; journey</a>
+          <a href="#more-work" data-nav-sec="more-work">More work</a>
         </div>
 
-        <div class="pill-nav-tools">
-          <div class="glow-control" role="group" aria-label="Ambient lighting control">
-            <button id="glow-toggle" class="glow-toggle-btn" type="button" title="Toggle ambient glow" aria-pressed="true">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
-              <span class="glow-label">Glow</span>
-            </button>
-            <input id="glow-slider" class="glow-slider" type="range" min="10" max="100" value="68" aria-label="Ambient glow intensity">
-          </div>
-          <a id="nav-cv-link" class="pill-nav-cv pill-nav-cv-desktop" href="cv.html">View / Print CV</a>
+        <div class="nav-tools">
+          <button id="canvas-toggle" class="btn-quiet" type="button" aria-pressed="true" title="Turn animated mathematical background on or off">
+            <span class="btn-quiet-dot" aria-hidden="true"></span>
+            <span class="btn-quiet-label" id="canvas-toggle-label">Math FX: On</span>
+          </button>
+          <a id="nav-cv-link" class="btn-primary btn-nav nav-cv-desktop" href="cv.html">View / Print CV</a>
         </div>
       </div>
     </nav>
 
-    <header id="hero-section" class="site-header hero-card interactive-card">
+    <header id="hero-section" class="site-header hero-band">
       <div class="header-main">
-        <div class="header-top">
-          <p class="eyebrow">Mathematics &middot; Data Analysis &middot; Machine Learning</p>
-          <h1 id="nama">Fabian Nur Fariz</h1>
-          <p id="subjudul" class="subtitle"></p>
-          <p id="ketersediaan" class="availability" hidden></p>
+        <div class="hero-meta-row">
+          <span class="eyebrow">Mathematics &middot; Data Analysis &middot; Machine Learning</span>
+          <span id="ketersediaan" class="availability" hidden></span>
         </div>
 
+        <h1 id="nama">Fabian Nur Fariz</h1>
+        <p id="subjudul" class="subtitle"></p>
         <p id="ringkasan" class="lead"></p>
 
-        <nav id="kontak" class="contact-bar" aria-label="Primary links"></nav>
+        <div id="kontak" class="hero-actions no-print"></div>
 
-        <div class="role-controls no-print">
-          <span class="role-label" id="role-filter-label">Focus role:</span>
-          <div id="bidang" class="role-tabs" role="group" aria-labelledby="role-filter-label"></div>
+        <div class="hero-workbench no-print">
+          <div class="role-controls">
+            <span class="role-label" id="role-filter-label">Focus role</span>
+            <div id="bidang" class="role-tabs" role="group" aria-labelledby="role-filter-label"></div>
+          </div>
+          <div id="skills-strip" class="skills-strip" aria-label="Core technical skills"></div>
         </div>
-
-        <div id="skills-strip" class="skills-strip" aria-label="Core technical skills"></div>
       </div>
 
       <div id="foto-wrap" class="header-photo" hidden>
-        <div class="photo-arch-stage">
-          <img id="foto-profil" class="profile-photo" src="" alt="Fabian Nur Fariz">
-          <div id="hero-chips" class="hero-floating-chips" aria-hidden="true"></div>
-        </div>
+        <figure class="portrait-frame">
+          <img id="foto-profil" class="profile-photo" src="" alt="Fabian Nur Fariz" width="248" height="248">
+          <figcaption id="foto-meta" class="portrait-caption"></figcaption>
+        </figure>
       </div>
     </header>
 
     <main id="konten-utama">
       <section id="pillars-section" class="dashboard-section" aria-labelledby="judul-pilar">
         <div class="section-head">
-          <p class="section-kicker">01 &middot; Mathematical Foundation</p>
-          <h2 id="judul-pilar">Core Capability Pillars</h2>
-          <p class="section-note">Select a pillar to jump to its matching role focus and case studies.</p>
+          <p class="section-kicker">01 / Mathematical foundation</p>
+          <h2 id="judul-pilar">Core capability pillars</h2>
+          <p class="section-note">Select a pillar to filter matching case studies and quantitative research</p>
         </div>
         <div id="pillars-grid" class="pillars-grid"></div>
       </section>
 
       <section id="proyek-section" class="dashboard-section" aria-labelledby="judul-proyek">
         <div class="section-head">
-          <p class="section-kicker">02 &middot; Evidence &amp; Models</p>
-          <h2 id="judul-proyek">Selected Case Studies</h2>
-          <p class="section-note">Plain-language summary first; expand the interactive simulator or <em>Technical details</em> for methodology, metrics, and limitations.</p>
+          <p class="section-kicker">02 / Evidence &amp; models</p>
+          <h2 id="judul-proyek">Selected case studies</h2>
+          <p class="section-note">Plain-language findings first; expand the interactive simulator or technical details for methodology and failure modes</p>
         </div>
         <div id="proyek" class="projects-list"></div>
       </section>
 
       <section id="journey-section" class="dashboard-section" aria-labelledby="judul-journey">
         <div class="section-head">
-          <p class="section-kicker">03 &middot; Rigor &amp; Trajectory</p>
-          <h2 id="judul-journey">Analytical Method &amp; Academic Journey</h2>
-          <p class="section-note">How mathematical habits translate into reproducible data and AI work.</p>
+          <p class="section-kicker">03 / Method &amp; trajectory</p>
+          <h2 id="judul-journey">Analytical workflow &amp; academic timeline</h2>
+          <p class="section-note">How mathematical habits translate into reproducible data and machine learning work</p>
         </div>
-        <div id="workflow-grid" class="workflow-grid" aria-label="Problem-solving workflow"></div>
+        <div id="workflow-grid" class="workflow-ledger" aria-label="Problem-solving workflow"></div>
         <div id="journey-list" class="journey-timeline" aria-label="Academic and project timeline"></div>
       </section>
 
-      <section id="tentang" class="about-section interactive-card" aria-labelledby="judul-tentang"></section>
+      <section id="tentang" class="about-section" aria-labelledby="judul-tentang"></section>
 
       <section id="lain" class="more-grid" aria-label="Additional work and background"></section>
     </main>
@@ -126,7 +123,9 @@
   <div id="lightbox" class="lightbox no-print" role="dialog" aria-modal="true" aria-labelledby="lightbox-caption" hidden>
     <div class="lightbox-backdrop" data-close-lightbox="true"></div>
     <figure class="lightbox-content">
-      <button id="lightbox-close" class="lightbox-close" type="button" aria-label="Close image preview">&times;</button>
+      <button id="lightbox-close" class="lightbox-close" type="button" aria-label="Close image preview">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><line x1="6" y1="6" x2="18" y2="18"/><line x1="18" y1="6" x2="6" y2="18"/></svg>
+      </button>
       <img id="lightbox-img" src="" alt="">
       <figcaption id="lightbox-caption"></figcaption>
     </figure>
@@ -136,7 +135,7 @@
     <div id="floating-scrollbar-thumb" class="floating-scrollbar-thumb"></div>
   </div>
 
-  <script src="data.js?v=20270101a"></script>
-  <script src="app.js?v=20270101a"></script>
+  <script src="data.js?v=20270101b2"></script>
+  <script src="app.js?v=20270101b2"></script>
 </body>
 </html>

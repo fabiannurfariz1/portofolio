@@ -33,9 +33,9 @@
     "data:image/svg+xml;charset=UTF-8," +
     encodeURIComponent(
       '<svg xmlns="http://www.w3.org/2000/svg" width="800" height="450" viewBox="0 0 800 450">' +
-        '<rect width="800" height="450" fill="#0f1b2e" stroke="#38bdf8" stroke-width="2"/>' +
-        '<text x="400" y="215" text-anchor="middle" font-family="sans-serif" font-size="20" font-weight="600" fill="#f1f5f9">Image unavailable</text>' +
-        '<text x="400" y="248" text-anchor="middle" font-family="monospace" font-size="14" fill="#94a3b8">Check file path in gambar/</text>' +
+        '<rect width="800" height="450" fill="#0e1729" stroke="#60a5fa" stroke-opacity="0.45" stroke-width="2"/>' +
+        '<text x="400" y="215" text-anchor="middle" font-family="sans-serif" font-size="18" font-weight="500" fill="#f1f5f9">Image unavailable</text>' +
+        '<text x="400" y="246" text-anchor="middle" font-family="monospace" font-size="13" fill="#7f91ab">Check file path in gambar/</text>' +
       "</svg>"
     );
 
@@ -99,6 +99,23 @@
     if (aktif === "analis") return "View Data Analyst CV";
     if (aktif === "ai") return "View AI / ML CV";
     return "View / Print CV";
+  };
+
+  const parseStatHighlight = (raw, index) => {
+    const str = String(raw ?? "").trim();
+    const fallbackLabels = ["Sample", "Method", "Validation", "Evaluation"];
+
+    const leadingNum = str.match(/^([0-9][0-9.,%±]*)\s+(.+)$/);
+    if (leadingNum) {
+      return { label: leadingNum[2], figure: leadingNum[1], isKey: index === 2 };
+    }
+
+    const trailingNum = str.match(/^(.+?)\s+([0-9][0-9.,%±]*)$/);
+    if (trailingNum) {
+      return { label: trailingNum[1], figure: trailingNum[2], isKey: index === 2 };
+    }
+
+    return { label: fallbackLabels[index] || "Detail", figure: str, isKey: false };
   };
 
   // Interactive Perceptron simulator state & parameters (weights measured from hujan-bobot-fitur.png)
@@ -202,7 +219,7 @@
       <summary class="sim-summary">Try interactive rain prediction simulator</summary>
       <div class="sim-box">
         <div class="sim-head">
-          <p class="sim-title">Perceptron Umbrella Recommendation</p>
+          <p class="sim-title">Perceptron umbrella recommendation</p>
           <div class="sim-presets">
             <button type="button" class="sim-preset-btn" data-sim-preset="rainy">Sample rainy day</button>
             <button type="button" class="sim-preset-btn" data-sim-preset="sunny">Dry sunny day</button>
@@ -216,7 +233,7 @@
               <input id="sim-Rainfall" data-sim-key="Rainfall" type="number" step="0.5" min="0" value="${escapeHtml(simState.Rainfall)}">
             </div>
             <div class="sim-field">
-              <label for="sim-RainToday">Rain today?</label>
+              <label for="sim-RainToday">Rain today</label>
               <select id="sim-RainToday" data-sim-key="RainToday">
                 <option value="1"${Number(simState.RainToday) === 1 ? " selected" : ""}>Yes</option>
                 <option value="0"${Number(simState.RainToday) === 0 ? " selected" : ""}>No</option>
@@ -281,10 +298,10 @@
 
     out.innerHTML = `
       <div class="sim-decision ${res.takeUmbrella ? "is-rain" : "is-dry"}">
-        <span class="sim-decision-label">${res.takeUmbrella ? "TAKE AN UMBRELLA" : "NO UMBRELLA NEEDED"}</span>
+        <span class="sim-decision-label">${res.takeUmbrella ? "Take an umbrella" : "No umbrella needed"}</span>
         <span class="sim-decision-score">Decision score s = ${escapeHtml(res.score.toFixed(2))} (${res.takeUmbrella ? ">= 0" : "< 0"})</span>
       </div>
-      <p class="sim-bars-title">Top feature contributions (red: rain, blue: dry)</p>
+      <p class="sim-bars-title">Top feature contributions (blue: toward rain, slate: toward dry)</p>
       ${barsHtml}
     `;
   };
@@ -296,7 +313,7 @@
     });
   };
 
-  // Interactive Yogyakarta House Price Estimator (anchored to regional medians & feature importance from the study)
+  // Interactive Yogyakarta House Price Estimator
   const HOUSE_DISTRICTS = {
     Sleman: [
       ["Berbah / Other Sleman", 1310],
@@ -365,9 +382,9 @@
 
   const formatIdrMillion = (millionVal) => {
     if (millionVal >= 1000) {
-      return `IDR ${(millionVal / 1000).toFixed(2)} billion`;
+      return `IDR ${(millionVal / 1000).toFixed(2)}B`;
     }
-    return `IDR ${Math.round(millionVal).toLocaleString("en-US")} million`;
+    return `IDR ${Math.round(millionVal).toLocaleString("en-US")}M`;
   };
 
   const evaluateHouse = (h) => {
@@ -422,7 +439,7 @@
         <summary class="sim-summary">Try interactive Yogyakarta house price estimator</summary>
         <div class="sim-box">
           <div class="sim-head">
-            <p class="sim-title">Asking-Price Estimator (Based on Study Medians)</p>
+            <p class="sim-title">Asking-price estimator calibrated to study medians</p>
             <div class="sim-presets">
               <button type="button" class="sim-preset-btn" data-house-preset="sleman">Sleman standard</button>
               <button type="button" class="sim-preset-btn" data-house-preset="depok">Depok larger home</button>
@@ -432,11 +449,11 @@
           <div class="sim-layout">
             <div class="sim-inputs">
               <div class="sim-field">
-                <label for="house-kabupaten">Regency / City</label>
+                <label for="house-kabupaten">Regency / city</label>
                 <select id="house-kabupaten" data-house-key="kabupaten">${kabOptions}</select>
               </div>
               <div class="sim-field">
-                <label for="house-kecamatan">District (Kecamatan)</label>
+                <label for="house-kecamatan">District (kecamatan)</label>
                 <select id="house-kecamatan" data-house-key="kecamatan">${kecOptions}</select>
               </div>
               <div class="sim-field">
@@ -492,11 +509,11 @@
 
     out.innerHTML = `
       <div class="house-price-card">
-        <span class="house-price-label">Estimated Asking Price (${escapeHtml(houseState.kecamatan)})</span>
+        <span class="house-price-label">Estimated asking price (${escapeHtml(houseState.kecamatan)})</span>
         <span class="house-price-value">${escapeHtml(formatIdrMillion(res.estimate))}</span>
-        <span class="house-price-range">Typical MAPE band (±24.7%): ${escapeHtml(formatIdrMillion(res.low))} – ${escapeHtml(formatIdrMillion(res.high))}</span>
+        <span class="house-price-range">Typical ±24.7% MAPE band: ${escapeHtml(formatIdrMillion(res.low))} – ${escapeHtml(formatIdrMillion(res.high))}</span>
       </div>
-      <p class="sim-bars-title">Adjustment vs. district median (${escapeHtml(formatIdrMillion(res.base))})</p>
+      <p class="sim-bars-title">Adjustment vs district median (${escapeHtml(formatIdrMillion(res.base))})</p>
       ${barsHtml}
       ${highEndWarn}
     `;
@@ -525,7 +542,7 @@
           photoEl.hidden = true;
         };
         photoEl.src = photoSrc;
-        photoEl.alt = `${p.nama || "Profile"} photo`;
+        photoEl.alt = `${p.nama || "Profile"} portrait`;
         photoEl.hidden = false;
         if (photoWrap) photoWrap.hidden = false;
       } else {
@@ -535,22 +552,11 @@
       }
     }
 
-    const heroChips = [
-      "UNS Math '24",
-      p.ipk ? `GPA ${p.ipk}` : "",
-      p.kota ? p.kota.split(",")[0].trim() : ""
-    ].filter(Boolean);
-    setHtml(
-      "hero-chips",
-      heroChips.map((c) => `<span class="hero-float-chip">${escapeHtml(c)}</span>`).join("")
-    );
-
-    const subParts = [
-      p.pendidikan,
-      p.kota,
-      p.ipk ? `GPA ${p.ipk}` : ""
-    ].filter(Boolean);
+    const subParts = [p.pendidikan, p.kota].filter(Boolean);
     setText("subjudul", subParts.join(" · "));
+
+    const portraitMetaParts = ["UNS Math '24", p.ipk ? `GPA ${p.ipk}` : ""].filter(Boolean);
+    setText("foto-meta", portraitMetaParts.join(" · "));
 
     const availEl = el("ketersediaan");
     const availText = String(p.ketersediaan || "").trim();
@@ -577,17 +583,15 @@
       .map((pl) => {
         const roleAttr = pl.fokus ? ` data-pillar-role="${escapeHtml(pl.fokus)}"` : "";
         const targetAttr = pl.target ? ` data-pillar-target="${escapeHtml(pl.target)}"` : "";
-        return `<article class="pillar-card interactive-card">
-          <div>
-            <div class="pillar-top">
-              <span class="pillar-num">${escapeHtml(pl.kode)}</span>
-              <h3 class="pillar-title">${escapeHtml(pl.judul)}</h3>
-            </div>
-            <p class="pillar-desc">${escapeHtml(pl.isi)}</p>
+        return `<article class="pillar-item">
+          <div class="pillar-head">
+            <span class="pillar-num">${escapeHtml(pl.kode)}</span>
+            <h3 class="pillar-title">${escapeHtml(pl.judul)}</h3>
           </div>
+          <p class="pillar-desc">${escapeHtml(pl.isi)}</p>
           <button type="button" class="pillar-action"${roleAttr}${targetAttr}>
             <span>${escapeHtml(pl.aksi || "Explore section")}</span>
-            <span aria-hidden="true">&rarr;</span>
+            <span class="pillar-action-arrow" aria-hidden="true">&rarr;</span>
           </button>
         </article>`;
       })
@@ -597,8 +601,8 @@
     const steps = Array.isArray(data.alurKerja) ? data.alurKerja : [];
     const workflowHtml = steps
       .map(
-        (st) => `<article class="workflow-step interactive-card">
-          <span class="workflow-num">STEP ${escapeHtml(st.langkah)}</span>
+        (st) => `<article class="workflow-step">
+          <span class="workflow-num">${escapeHtml(st.langkah)}</span>
           <h3 class="workflow-title">${escapeHtml(st.judul)}</h3>
           <p class="workflow-desc">${escapeHtml(st.isi)}</p>
         </article>`
@@ -609,15 +613,15 @@
     const milestones = Array.isArray(data.perjalanan) ? data.perjalanan : [];
     const journeyHtml = milestones
       .map(
-        (m) => `<div class="journey-item">
-          <span class="journey-dot" aria-hidden="true"></span>
-          <article class="journey-card interactive-card">
-            <div class="journey-head">
-              <h3 class="journey-title">${escapeHtml(m.judul)}</h3>
-              <span class="journey-meta">${escapeHtml(m.kategori)} &middot; ${escapeHtml(m.periode)}</span>
-            </div>
+        (m) => `<div class="journey-row">
+          <div class="journey-time">
+            <span class="journey-period">${escapeHtml(m.periode)}</span>
+            <span class="journey-cat">${escapeHtml(m.kategori)}</span>
+          </div>
+          <div class="journey-body">
+            <h3 class="journey-title">${escapeHtml(m.judul)}</h3>
             <p class="journey-desc">${escapeHtml(m.isi)}</p>
-          </article>
+          </div>
         </div>`
       )
       .join("");
@@ -640,10 +644,11 @@
       navCvMobile.textContent = aktif === "analis" ? "Data CV" : aktif === "ai" ? "AI CV" : "View CV";
     }
 
-    setHtml(
-      "kontak",
+    const actions = [
+      '<a class="btn-primary" href="#proyek-section">Explore case studies</a>',
       cvHref ? `<a class="btn-secondary" href="${escapeHtml(cvHref)}">${escapeHtml(cvLabel)}</a>` : ""
-    );
+    ].filter(Boolean);
+    setHtml("kontak", actions.join(""));
   };
 
   const renderSkills = (aktif) => {
@@ -665,7 +670,7 @@
       });
     }
 
-    const label = roleObj ? `Core skills (${roleObj.nama}):` : "Core skills:";
+    const label = roleObj ? `Core skills (${roleObj.nama})` : "Core skills";
     const chips = skills.map((s) => `<span class="chip">${escapeHtml(s)}</span>`).join("");
     setHtml("skills-strip", `<span class="skills-label">${escapeHtml(label)}</span><div class="chips">${chips}</div>`);
   };
@@ -707,18 +712,41 @@
             ? `<div class="project-actions">${actionLinks.join("")}</div>`
             : "";
 
-        const statusHtml = x.status
-          ? `<span class="status-badge">${escapeHtml(x.status)}</span>`
+        const statusText = x.status
+          ? x.status.charAt(0).toUpperCase() + x.status.slice(1)
+          : "";
+        const statusHtml = statusText
+          ? `<span class="status-badge">${escapeHtml(statusText)}</span>`
           : "";
 
-        const metricsHtml =
+        const statsHtml =
           Array.isArray(x.sorotan) && x.sorotan.length > 0
-            ? `<div class="metric-strip">${x.sorotan.map((m) => `<span class="metric-pill">${escapeHtml(m)}</span>`).join("")}</div>`
+            ? `<div class="stat-strip">${x.sorotan
+                .map((m, idx) => {
+                  const st = parseStatHighlight(m, idx);
+                  return `<div class="stat-cell${st.isKey ? " is-key" : ""}">
+                    <span class="stat-label">${escapeHtml(st.label)}</span>
+                    <span class="stat-figure">${escapeHtml(st.figure)}</span>
+                  </div>`;
+                })
+                .join("")}</div>`
             : "";
 
-        const thumbsHtml =
-          secondaryVisuals.length > 0
-            ? `<div class="thumb-grid">${secondaryVisuals.map(thumbHtml).join("")}</div>`
+        const orderedVisuals = [primaryVisual, ...secondaryVisuals].filter(Boolean);
+        const galleryHtml =
+          orderedVisuals.length > 0
+            ? `<div class="evidence-gallery">${orderedVisuals
+                .map((v, i) => {
+                  const src = safeUrl(v.gambar) || FALLBACK_SVG;
+                  const alt = escapeHtml(v.keterangan || "Project visual");
+                  return `<figure class="evidence-item${i === 0 ? " is-primary" : ""}">
+                    <button type="button" class="evidence-zoom-btn" data-lightbox-src="${escapeHtml(src)}" data-lightbox-caption="${alt}">
+                      <img src="${escapeHtml(src)}" alt="${alt}" loading="lazy" onerror="this.onerror=null;this.src=window.__portfolioFallbackImg;">
+                    </button>
+                    <figcaption>${alt}</figcaption>
+                  </figure>`;
+                })
+                .join("")}</div>`
             : "";
 
         const simHtml =
@@ -728,20 +756,25 @@
               ? renderHouseSimulatorHtml()
               : "";
 
-        return `<article class="card project-card interactive-card">
+        return `<article class="case-study">
           <div class="project-head">
             <h3>${escapeHtml(x.judul)}</h3>
             ${statusHtml}
           </div>
-          <p class="meta">${escapeHtml(x.tim)} · ${escapeHtml(awam.peran)}</p>
-          ${x.ringkasan ? `<p class="project-summary">${escapeHtml(x.ringkasan)}</p>` : ""}
-          ${metricsHtml}
-          <p class="awam-question"><strong>${escapeHtml(awam.soal)}</strong></p>
-          ${gambarHtml(primaryVisual)}
-          ${thumbsHtml}
-          ${daftarHtml(awam.hasil)}
+          <p class="meta">${escapeHtml(x.tim)} &middot; ${escapeHtml(awam.peran)}</p>
+          ${statsHtml}
+          <div class="case-narrative">
+            <div class="case-question-col">
+              <p class="awam-question">${escapeHtml(awam.soal)}</p>
+              ${x.ringkasan ? `<p class="project-summary">${escapeHtml(x.ringkasan)}</p>` : ""}
+              ${actionsHtml}
+            </div>
+            <div class="case-findings-col">
+              ${daftarHtml(awam.hasil)}
+            </div>
+          </div>
+          ${galleryHtml}
           ${simHtml}
-          ${actionsHtml}
           <details class="tech-details">
             <summary>Technical details</summary>
             <div class="tech-details-body">
@@ -801,11 +834,11 @@
       .join("");
 
     const html = `
-      <article id="more-work" class="card interactive-card">
+      <article id="more-work" class="editorial-col">
         <h2>More work</h2>
         <ul class="more-list">${lainListHtml}</ul>
       </article>
-      <article id="education" class="card interactive-card">
+      <article id="education" class="editorial-col">
         <h2>Education and activities</h2>
         <p><strong>${escapeHtml(p.pendidikan)}</strong><br>
         <span class="meta">${escapeHtml(p.masa)}${p.kota ? ` · ${escapeHtml(p.kota)}` : ""}${p.ipk ? ` · GPA ${escapeHtml(p.ipk)}` : ""}</span></p>
@@ -832,11 +865,11 @@
 
   const SOCIAL_ICONS = {
     github:
-      '<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0 1 12 6.844a9.59 9.59 0 0 1 2.504.337c1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0 0 22 12.017C22 6.484 17.522 2 12 2Z"/></svg>',
+      '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.4 5.4 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg>',
     linkedin:
-      '<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/></svg>',
+      '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>',
     instagram:
-      '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>'
+      '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>'
   };
 
   const socialPillHtml = (platform, rawUrl, prefix = "") => {
@@ -870,11 +903,11 @@
 
     const html = `
       <div class="footer-cta">
-        <p class="footer-title">Open to Data Analyst and AI / Machine Learning internship or entry-level opportunities.</p>
+        <p class="footer-title">Open to Data Analyst and AI / Machine Learning internship or entry-level opportunities</p>
         <div class="footer-actions">${primaryActions.join("")}</div>
         ${socialLinks.length > 0 ? `<div class="footer-socials" aria-label="Social media">${socialLinks.join("")}</div>` : ""}
       </div>
-      <p class="footer-meta">${escapeHtml(p.nama)} · ${escapeHtml(p.kota)}</p>
+      <p class="footer-meta">${escapeHtml(p.nama)} &middot; ${escapeHtml(p.kota)}</p>
     `;
     setHtml("site-footer", html);
   };
@@ -905,29 +938,27 @@
   renderStaticHeader();
   renderPillarsAndJourney();
 
-  // Ambient Lighting Controller ("Glow" slider + quick dim toggle)
-  let glowValue = 68;
-  let savedGlowBeforeDim = 68;
+  // Clear Math FX Toggle (visibly toggles both coordinate grid plane and animated math formulas/diagrams)
+  let fxEnabled = true;
+  let kickCanvasRender = null;
 
-  const applyGlow = (val, persist = true) => {
-    const clamped = Math.min(100, Math.max(8, Number(val) || 8));
-    glowValue = clamped;
-    const alpha = (clamped / 100).toFixed(2);
+  const applyFxState = (enabled, persist = true) => {
+    fxEnabled = Boolean(enabled);
     if (typeof document !== "undefined" && document.documentElement && document.documentElement.style) {
-      document.documentElement.style.setProperty("--glow-alpha", alpha);
+      document.documentElement.style.setProperty("--fx-opacity", fxEnabled ? "1" : "0");
     }
-    const slider = el("glow-slider");
-    if (slider && Number(slider.value) !== clamped) {
-      slider.value = String(clamped);
+    const toggleBtn = el("canvas-toggle");
+    if (toggleBtn && toggleBtn.setAttribute) {
+      toggleBtn.setAttribute("aria-pressed", fxEnabled ? "true" : "false");
     }
-    const toggleBtn = el("glow-toggle");
-    if (toggleBtn) {
-      toggleBtn.setAttribute("aria-pressed", clamped > 18 ? "true" : "false");
+    setText("canvas-toggle-label", fxEnabled ? "Math FX: On" : "Math FX: Off");
+    if (fxEnabled && typeof kickCanvasRender === "function") {
+      kickCanvasRender();
     }
     if (persist) {
       try {
         if (typeof localStorage !== "undefined") {
-          localStorage.setItem("fnf_glow", String(clamped));
+          localStorage.setItem("fnf_math_fx", fxEnabled ? "1" : "0");
         }
       } catch (_) {}
     }
@@ -935,39 +966,22 @@
 
   try {
     if (typeof localStorage !== "undefined") {
-      const stored = localStorage.getItem("fnf_glow");
-      if (stored !== null && !Number.isNaN(Number(stored))) {
-        glowValue = Number(stored);
-      }
+      const stored = localStorage.getItem("fnf_math_fx");
+      if (stored === "0") fxEnabled = false;
     }
   } catch (_) {}
-  applyGlow(glowValue, false);
+  applyFxState(fxEnabled, false);
 
-  let flashFloatingScrollbar = null;
+  const canvasToggle = el("canvas-toggle");
+  if (canvasToggle && canvasToggle.addEventListener) {
+    canvasToggle.addEventListener("click", () => {
+      applyFxState(!fxEnabled, true);
+    });
+  }
+
   let refreshScrollbarMetrics = null;
 
-  const glowSlider = el("glow-slider");
-  if (glowSlider && glowSlider.addEventListener) {
-    glowSlider.addEventListener("input", () => {
-      applyGlow(Number(glowSlider.value), true);
-      if (typeof flashFloatingScrollbar === "function") flashFloatingScrollbar();
-    });
-  }
-
-  const glowToggle = el("glow-toggle");
-  if (glowToggle && glowToggle.addEventListener) {
-    glowToggle.addEventListener("click", () => {
-      if (glowValue > 18) {
-        savedGlowBeforeDim = glowValue;
-        applyGlow(12, true);
-      } else {
-        applyGlow(savedGlowBeforeDim > 18 ? savedGlowBeforeDim : 68, true);
-      }
-      if (typeof flashFloatingScrollbar === "function") flashFloatingScrollbar();
-    });
-  }
-
-  // Overlay Floating Scrollbar (cached layout metrics + rAF throttle to prevent scroll layout thrashing)
+  // Overlay Floating Scrollbar
   const initFloatingScrollbar = () => {
     const bar = el("floating-scrollbar");
     const thumb = el("floating-scrollbar-thumb");
@@ -1042,10 +1056,6 @@
       measureMetrics();
       syncThumbPosition();
     };
-    flashFloatingScrollbar = () => {
-      measureMetrics();
-      revealTemporarily();
-    };
 
     if (window.addEventListener) {
       window.addEventListener("scroll", revealTemporarily, { passive: true });
@@ -1098,7 +1108,7 @@
 
   initFloatingScrollbar();
 
-  // Living Deep-Space Starfield + Moving & Scroll-Parallax Mathematical Formulas & Diagrams Canvas
+  // Clearly Visible, Living Mathematical Formulas & Animated Geometric Plots Canvas
   const initMathCanvas = () => {
     const canvas = el("math-canvas");
     if (!canvas || typeof canvas.getContext !== "function" || typeof window === "undefined") return;
@@ -1111,8 +1121,8 @@
 
     let width = 0;
     let height = 0;
-    const stars = [];
-    const STAR_COUNT = 156;
+    const nodes = [];
+    const NODE_COUNT = 96;
 
     const FORMULAS = [
       "ŷ = H(w · z + b)",
@@ -1124,10 +1134,8 @@
       "R² = 1 − SSᵣₑₛ / SSₜₒₜ",
       "f(z) = (2π)⁻¹ᐟ² e^(−z²/2)",
       "P(A|B) = P(B|A)P(A) / P(B)",
-      "e^(iπ) + 1 = 0",
       "∇L(θ) = 0 ,  ‖w‖₂ = 1",
       "RMSLE = √(1/n ∑ Δlog² y)",
-      "∫₋∞^∞ e^(−x²) dx = √π",
       "Var(X) = E[X²] − (E[X])²"
     ];
 
@@ -1135,9 +1143,7 @@
       "unitCircle",
       "gaussian",
       "hyperplane",
-      "lissajous",
       "flowGraph",
-      "spiral",
       "convexLoss",
       "harmonicWave"
     ];
@@ -1150,7 +1156,7 @@
     }
 
     let deckCursor = 0;
-    let rngSeed = 20261231;
+    let rngSeed = 20270101;
     const nextRand = () => {
       rngSeed = (rngSeed * 1664525 + 1013904223) >>> 0;
       return rngSeed / 4294967296;
@@ -1168,48 +1174,44 @@
       return item;
     };
 
-    // Scroll & pointer parallax state
     let targetScrollY = Number(window.scrollY || window.pageYOffset) || 0;
     let smoothScrollY = targetScrollY;
-    let targetPtrX = 0;
-    let targetPtrY = 0;
-    let smoothPtrX = 0;
-    let smoothPtrY = 0;
 
     const ephemerals = [];
-    const EPHEMERAL_COUNT = 11;
+    const EPHEMERAL_COUNT = 12;
 
     const pickPosition = (existing, entry) => {
       const w = Math.max(320, width);
       const h = Math.max(480, height);
       const halfSpan =
         entry && entry.kind === "formula"
-          ? Math.min(130, Math.round(entry.value.length * 4.1) + 14)
+          ? Math.min(130, Math.round(entry.value.length * 4.2) + 16)
           : 52;
       const minX = Math.min(w * 0.45, halfSpan + 16);
       const maxX = Math.max(w * 0.55, w - halfSpan - 16);
       const clampX = (rawX) => Math.min(maxX, Math.max(minX, rawX));
 
-      for (let attempt = 0; attempt < 18; attempt += 1) {
-        const band = nextRand();
+      for (let attempt = 0; attempt < 16; attempt += 1) {
+        const side = nextRand();
         let x;
-        if (w > 1180 && band < 0.72) {
-          const gutterW = Math.max(halfSpan + 28, (w - 1010) / 2);
+        if (w > 1180) {
+          // Keep formulas & diagrams cleanly in the outer left/right wings flanking the 1120px architectural sheet
+          const wingW = Math.max(80, (w - 1120) / 2);
           x =
-            band < 0.36
-              ? clampX(minX + nextRand() * Math.max(14, gutterW - minX))
-              : clampX(w - gutterW + nextRand() * Math.max(14, maxX - (w - gutterW)));
+            side < 0.5
+              ? clampX(16 + nextRand() * Math.max(16, wingW - 32))
+              : clampX(w - wingW + 16 + nextRand() * Math.max(16, wingW - 32));
         } else {
-          x = clampX(w * (0.1 + nextRand() * 0.8));
+          x = clampX(w * (0.08 + nextRand() * 0.84));
         }
-        const y = h * (0.06 + nextRand() * 0.88);
+        const y = h * (0.08 + nextRand() * 0.84);
         let tooClose = false;
         for (let i = 0; i < existing.length; i += 1) {
           const other = existing[i];
           if (!other) continue;
           const dx = other.baseX - x;
           const dy = other.baseY - y;
-          if (dx * dx + dy * dy < 24000) {
+          if (dx * dx + dy * dy < 22000) {
             tooClose = true;
             break;
           }
@@ -1217,7 +1219,7 @@
         if (!tooClose) return { x, y, minX, maxX };
       }
       return {
-        x: clampX(w * (0.14 + nextRand() * 0.72)),
+        x: clampX(w * (0.12 + nextRand() * 0.76)),
         y: h * (0.1 + nextRand() * 0.8),
         minX,
         maxX
@@ -1226,11 +1228,9 @@
 
     const spawnEphemeral = (now, staggerFrac, slotIndex) => {
       const entry = nextDeckItem();
-      const duration = 6800 + nextRand() * 3600;
+      const duration = 7600 + nextRand() * 3800;
       const pos = pickPosition(ephemerals, entry);
-      const angle = nextRand() * Math.PI * 2;
-      const speed = 13 + nextRand() * 15; // px per second continuous motion
-      const depth = 0.18 + nextRand() * 0.28; // scroll parallax multiplier
+      const depth = 0.14 + nextRand() * 0.22;
       return {
         slot: slotIndex,
         kind: entry.kind,
@@ -1239,46 +1239,30 @@
         baseY: pos.y + smoothScrollY * depth,
         minX: pos.minX,
         maxX: pos.maxX,
-        vx: Math.cos(angle) * speed * 0.55,
-        vy: -Math.abs(Math.sin(angle) * speed) - 6, // steady upward/diagonal cosmic drift
-        swayAmp: 6 + nextRand() * 10,
-        swayFreq: 0.0009 + nextRand() * 0.0011,
-        swayPhase: nextRand() * Math.PI * 2,
-        rotSpeed: (nextRand() - 0.5) * 0.18, // gentle rotation for diagrams
+        vx: (nextRand() - 0.5) * 8,
+        vy: -(7 + nextRand() * 8),
         depth,
         born: now - staggerFrac * duration,
         duration,
-        hue: nextRand() < 0.54 ? "teal" : "sky"
+        hue: slotIndex % 2 === 0 ? "teal" : "sky"
       };
     };
 
-    let meteor = { active: false, x: 0, y: 0, vx: 0, vy: 0, life: 0, maxLife: 1, nextAt: 2600 };
-
     const initScene = () => {
-      if (stars.length === 0) {
-        const starColors = [
-          "241, 245, 249",
-          "186, 230, 253",
-          "153, 246, 228",
-          "125, 211, 252"
-        ];
-        for (let i = 0; i < STAR_COUNT; i += 1) {
-          const tier = nextRand();
-          const isSparkle = tier > 0.91;
-          const isMedium = !isSparkle && tier > 0.62;
-          const depth = isSparkle ? 0.34 : isMedium ? 0.2 : 0.09;
-          stars.push({
+      if (nodes.length === 0) {
+        const colors = ["147, 197, 253", "96, 165, 250", "203, 213, 225"];
+        for (let i = 0; i < NODE_COUNT; i += 1) {
+          const depth = 0.08 + nextRand() * 0.24;
+          nodes.push({
             x: nextRand(),
             y: nextRand(),
-            r: isSparkle ? 2.0 + nextRand() * 0.85 : isMedium ? 1.2 + nextRand() * 0.7 : 0.6 + nextRand() * 0.55,
-            sparkle: isSparkle,
-            halo: isSparkle || isMedium,
+            r: 0.8 + nextRand() * 1.4,
             depth,
-            vx: (nextRand() - 0.35) * (4 + depth * 28), // px/sec horizontal space drift
-            vy: -(5 + depth * 36), // px/sec upward space drift
-            twinkleSpeed: 0.0016 + nextRand() * 0.0032,
+            vx: (nextRand() - 0.4) * (4 + depth * 18),
+            vy: -(4 + depth * 22),
             phase: nextRand() * Math.PI * 2,
-            rgb: starColors[i % starColors.length]
+            twinkle: 0.0018 + nextRand() * 0.0026,
+            rgb: colors[i % colors.length]
           });
         }
       }
@@ -1304,105 +1288,87 @@
 
     const drawDiagram = (type, alpha, rgb, pulse) => {
       const strokeMain = `rgba(${rgb}, ${alpha.toFixed(3)})`;
-      const strokeAxis = `rgba(148, 163, 184, ${(alpha * 0.52).toFixed(3)})`;
-      ctx.lineWidth = 1.35;
+      const strokeAxis = `rgba(148, 185, 220, ${(alpha * 0.5).toFixed(3)})`;
+      ctx.lineWidth = 1.3;
 
       if (type === "unitCircle") {
         ctx.strokeStyle = strokeAxis;
         ctx.beginPath();
-        ctx.moveTo(-36, 0);
-        ctx.lineTo(36, 0);
-        ctx.moveTo(0, -36);
-        ctx.lineTo(0, 36);
+        ctx.moveTo(-34, 0);
+        ctx.lineTo(34, 0);
+        ctx.moveTo(0, -34);
+        ctx.lineTo(0, 34);
         ctx.stroke();
 
         ctx.strokeStyle = strokeMain;
         ctx.beginPath();
-        ctx.arc(0, 0, 26, 0, Math.PI * 2);
+        ctx.arc(0, 0, 24, 0, Math.PI * 2);
         ctx.stroke();
 
-        const ang = -0.68 - pulse * 0.55;
-        const px = Math.cos(ang) * 26;
-        const py = Math.sin(ang) * 26;
+        const ang = -0.6 - pulse * Math.PI * 1.4;
+        const px = Math.cos(ang) * 24;
+        const py = Math.sin(ang) * 24;
         ctx.beginPath();
         ctx.moveTo(0, 0);
         ctx.lineTo(px, py);
         ctx.lineTo(px, 0);
         ctx.stroke();
 
-        ctx.beginPath();
-        ctx.arc(0, 0, 9, ang, 0);
-        ctx.stroke();
-
         ctx.fillStyle = strokeMain;
         ctx.beginPath();
-        ctx.arc(px, py, 2.6, 0, Math.PI * 2);
+        ctx.arc(px, py, 2.5, 0, Math.PI * 2);
         ctx.fill();
       } else if (type === "gaussian") {
         ctx.strokeStyle = strokeAxis;
         ctx.beginPath();
-        ctx.moveTo(-42, 18);
-        ctx.lineTo(42, 18);
+        ctx.moveTo(-40, 18);
+        ctx.lineTo(40, 18);
         ctx.moveTo(0, 21);
         ctx.lineTo(0, -24);
         ctx.stroke();
 
         ctx.strokeStyle = strokeMain;
         ctx.beginPath();
-        const spread = 13.5 + Math.sin(pulse * Math.PI * 2) * 1.8;
-        for (let i = -40; i <= 40; i += 2) {
+        const spread = 13 + Math.sin(pulse * Math.PI * 2) * 2.2;
+        for (let i = -38; i <= 38; i += 2) {
           const z = i / spread;
-          const y = 18 - Math.exp(-0.5 * z * z) * 36;
-          if (i === -40) ctx.moveTo(i, y);
+          const y = 18 - Math.exp(-0.5 * z * z) * 34;
+          if (i === -38) ctx.moveTo(i, y);
           else ctx.lineTo(i, y);
         }
         ctx.stroke();
       } else if (type === "hyperplane") {
         ctx.strokeStyle = strokeAxis;
         ctx.beginPath();
-        ctx.moveTo(-34, 26);
-        ctx.lineTo(36, 26);
-        ctx.moveTo(-34, 26);
-        ctx.lineTo(-34, -28);
+        ctx.moveTo(-32, 24);
+        ctx.lineTo(34, 24);
+        ctx.moveTo(-32, 24);
+        ctx.lineTo(-32, -26);
         ctx.stroke();
 
         ctx.strokeStyle = strokeMain;
-        const tilt = Math.sin(pulse * Math.PI * 2) * 3.5;
+        const tilt = Math.sin(pulse * Math.PI * 2) * 4;
         ctx.beginPath();
-        ctx.moveTo(-30, 18 + tilt);
-        ctx.lineTo(30, -22 - tilt);
+        ctx.moveTo(-28, 18 + tilt);
+        ctx.lineTo(28, -20 - tilt);
         ctx.stroke();
 
-        const circles = [[-20, -12], [-8, -18], [-22, 2]];
-        circles.forEach(([cx, cy]) => {
+        [[-18, -10], [-8, -16], [-20, 2]].forEach(([cx, cy]) => {
           ctx.beginPath();
-          ctx.arc(cx, cy, 2.6, 0, Math.PI * 2);
+          ctx.arc(cx, cy, 2.4, 0, Math.PI * 2);
           ctx.stroke();
         });
 
-        const crosses = [[8, 12], [20, 4], [16, 18]];
-        crosses.forEach(([cx, cy]) => {
+        [[10, 12], [20, 4], [16, 17]].forEach(([cx, cy]) => {
           ctx.beginPath();
-          ctx.moveTo(cx - 2.8, cy);
-          ctx.lineTo(cx + 2.8, cy);
-          ctx.moveTo(cx, cy - 2.8);
-          ctx.lineTo(cx, cy + 2.8);
+          ctx.moveTo(cx - 2.6, cy);
+          ctx.lineTo(cx + 2.6, cy);
+          ctx.moveTo(cx, cy - 2.6);
+          ctx.lineTo(cx, cy + 2.6);
           ctx.stroke();
         });
-      } else if (type === "lissajous") {
-        ctx.strokeStyle = strokeMain;
-        ctx.beginPath();
-        const phaseShift = Math.PI / 4 + pulse * 0.9;
-        for (let step = 0; step <= 96; step += 1) {
-          const u = (step / 96) * Math.PI * 2;
-          const x = Math.sin(3 * u + phaseShift) * 30;
-          const y = Math.sin(2 * u) * 22;
-          if (step === 0) ctx.moveTo(x, y);
-          else ctx.lineTo(x, y);
-        }
-        ctx.stroke();
       } else if (type === "flowGraph") {
-        const pts = [[-32, 0], [0, -19], [0, 19], [32, 0]];
+        const pts = [[-30, 0], [0, -18], [0, 18], [30, 0]];
         const edges = [[0, 1], [0, 2], [1, 2], [1, 3], [2, 3]];
         ctx.strokeStyle = strokeAxis;
         edges.forEach(([a, b]) => {
@@ -1411,79 +1377,55 @@
           ctx.lineTo(pts[b][0], pts[b][1]);
           ctx.stroke();
         });
-        // Travelling flow packet along s -> u -> t
         const packetT = (pulse * 2) % 1;
         const seg = pulse < 0.5 ? [pts[0], pts[1]] : [pts[1], pts[3]];
         const fx = seg[0][0] + (seg[1][0] - seg[0][0]) * packetT;
         const fy = seg[0][1] + (seg[1][1] - seg[0][1]) * packetT;
         ctx.fillStyle = strokeMain;
         ctx.beginPath();
-        ctx.arc(fx, fy, 2.2, 0, Math.PI * 2);
+        ctx.arc(fx, fy, 2.6, 0, Math.PI * 2);
         ctx.fill();
-
         pts.forEach(([px, py]) => {
           ctx.beginPath();
-          ctx.arc(px, py, 3.2, 0, Math.PI * 2);
+          ctx.arc(px, py, 2.8, 0, Math.PI * 2);
           ctx.fill();
         });
-      } else if (type === "spiral") {
-        ctx.strokeStyle = strokeAxis;
-        ctx.beginPath();
-        ctx.moveTo(-28, 0);
-        ctx.lineTo(28, 0);
-        ctx.moveTo(0, -28);
-        ctx.lineTo(0, 28);
-        ctx.stroke();
-
-        ctx.strokeStyle = strokeMain;
-        ctx.beginPath();
-        const rot = pulse * 1.1;
-        for (let step = 0; step <= 80; step += 1) {
-          const th = (step / 80) * Math.PI * 3.4;
-          const r = 2.2 * Math.exp(0.24 * th);
-          const x = Math.cos(th + rot) * r;
-          const y = Math.sin(th + rot) * r;
-          if (step === 0) ctx.moveTo(x, y);
-          else ctx.lineTo(x, y);
-        }
-        ctx.stroke();
       } else if (type === "convexLoss") {
         ctx.strokeStyle = strokeAxis;
         ctx.beginPath();
-        ctx.moveTo(-34, 20);
-        ctx.lineTo(34, 20);
+        ctx.moveTo(-32, 18);
+        ctx.lineTo(32, 18);
         ctx.stroke();
 
         ctx.strokeStyle = strokeMain;
         ctx.beginPath();
-        for (let x = -28; x <= 28; x += 2) {
-          const y = 18 - (x * x) / 24;
-          if (x === -28) ctx.moveTo(x, -y + 12);
-          else ctx.lineTo(x, -y + 12);
+        for (let x = -26; x <= 26; x += 2) {
+          const y = 16 - (x * x) / 22;
+          if (x === -26) ctx.moveTo(x, -y + 10);
+          else ctx.lineTo(x, -y + 10);
         }
         ctx.stroke();
 
-        // Gradient descent ball rolling toward minimum w* = 0
         const bx = -22 * (1 - Math.min(1, pulse * 1.25));
-        const by = -(18 - (bx * bx) / 24) + 12;
+        const by = -(16 - (bx * bx) / 22) + 10;
         ctx.fillStyle = strokeMain;
         ctx.beginPath();
-        ctx.arc(bx, by, 3.0, 0, Math.PI * 2);
+        ctx.arc(bx, by, 3, 0, Math.PI * 2);
         ctx.fill();
       } else {
         ctx.strokeStyle = strokeAxis;
         ctx.beginPath();
-        ctx.moveTo(-38, 0);
-        ctx.lineTo(38, 0);
+        ctx.moveTo(-36, 0);
+        ctx.lineTo(36, 0);
         ctx.stroke();
 
         ctx.strokeStyle = strokeMain;
         ctx.beginPath();
         const shift = pulse * Math.PI * 3;
-        for (let x = -36; x <= 36; x += 2) {
-          const u = (x / 36) * Math.PI * 2;
-          const y = Math.sin(u + shift) * 14 + Math.cos(u * 2 - shift) * 5;
-          if (x === -36) ctx.moveTo(x, y);
+        for (let x = -34; x <= 34; x += 2) {
+          const u = (x / 34) * Math.PI * 2;
+          const y = Math.sin(u + shift) * 13 + Math.cos(u * 2 - shift) * 4;
+          if (x === -34) ctx.moveTo(x, y);
           else ctx.lineTo(x, y);
         }
         ctx.stroke();
@@ -1494,8 +1436,14 @@
     let lastDrawStamp = 0;
 
     const drawFrame = (t) => {
+      if (!fxEnabled) {
+        ctx.clearRect(0, 0, width, height);
+        return;
+      }
+
       const isNarrow = width <= 768;
-      if (!reducedMotion && isNarrow && lastDrawStamp && t - lastDrawStamp < 32) {
+      const minInterval = isNarrow ? 34 : 20;
+      if (!reducedMotion && lastDrawStamp && t - lastDrawStamp < minInterval) {
         if (typeof window.requestAnimationFrame === "function") {
           window.requestAnimationFrame(drawFrame);
         }
@@ -1507,125 +1455,53 @@
       lastTime = t;
 
       targetScrollY = Number(window.scrollY || window.pageYOffset) || 0;
-      const scrollDelta = targetScrollY - smoothScrollY;
-      smoothScrollY += reducedMotion ? scrollDelta : scrollDelta * (isNarrow ? 0.28 : 0.14);
-      const scrollVel = reducedMotion ? 0 : scrollDelta;
-
-      smoothPtrX += (targetPtrX - smoothPtrX) * 0.08;
-      smoothPtrY += (targetPtrY - smoothPtrY) * 0.08;
+      smoothScrollY += reducedMotion ? targetScrollY - smoothScrollY : (targetScrollY - smoothScrollY) * 0.16;
 
       ctx.clearRect(0, 0, width, height);
-      const intensity = Math.max(0.14, glowValue / 100);
-      const activeStarLimit = isNarrow ? Math.min(58, stars.length) : stars.length;
+      const activeNodeLimit = isNarrow ? Math.min(40, nodes.length) : nodes.length;
       const activeEphemeralLimit = isNarrow ? Math.min(5, ephemerals.length) : ephemerals.length;
 
-      // 1. Living 3D Starfield (continuous drift + scroll parallax + warp streak + constellations)
-      const brightCoords = [];
-      for (let i = 0; i < activeStarLimit; i += 1) {
-        const st = stars[i];
+      // 1. Drifting coordinate stars & subtle desktop graph edges
+      const nearNodes = [];
+      for (let i = 0; i < activeNodeLimit; i += 1) {
+        const nd = nodes[i];
         if (!reducedMotion) {
-          st.x = wrap(st.x + (st.vx * dt) / Math.max(320, width), 1);
-          st.y = wrap(st.y + (st.vy * dt) / Math.max(480, height), 1);
+          nd.x = wrap(nd.x + (nd.vx * dt) / Math.max(320, width), 1);
+          nd.y = wrap(nd.y + (nd.vy * dt) / Math.max(480, height), 1);
         }
+        const sx = nd.x * width;
+        const sy = wrap(nd.y * height - smoothScrollY * nd.depth, height);
+        const tw = reducedMotion ? 0.8 : 0.45 + 0.55 * (0.5 + 0.5 * Math.sin(t * nd.twinkle + nd.phase));
+        const alpha = tw * 0.55;
 
-        const sx = wrap(st.x * width + smoothPtrX * st.depth * 24, width);
-        const sy = wrap(st.y * height - smoothScrollY * st.depth + smoothPtrY * st.depth * 24, height);
-
-        const twinkle = reducedMotion
-          ? 0.8
-          : 0.28 + 0.72 * (0.5 + 0.5 * Math.sin(t * st.twinkleSpeed + st.phase));
-        const alpha = Math.min(1, twinkle * (0.48 + 0.56 * intensity));
-
-        if (st.halo) {
-          if (!isNarrow) brightCoords.push({ x: sx, y: sy, alpha });
-          ctx.beginPath();
-          ctx.arc(sx, sy, st.r * 3.3, 0, Math.PI * 2);
-          ctx.fillStyle = `rgba(${st.rgb}, ${(alpha * 0.18).toFixed(3)})`;
-          ctx.fill();
-        }
-
-        // Scroll-velocity warp streak when user scrolls dashboard
-        const streak = Math.max(-28, Math.min(28, scrollVel * st.depth * 0.42));
-        if (Math.abs(streak) > 1.2) {
-          ctx.strokeStyle = `rgba(${st.rgb}, ${(alpha * 0.65).toFixed(3)})`;
-          ctx.lineWidth = Math.max(0.8, st.r * 0.9);
-          ctx.beginPath();
-          ctx.moveTo(sx, sy);
-          ctx.lineTo(sx, sy + streak);
-          ctx.stroke();
-        }
+        if (!isNarrow && nd.r > 1.45) nearNodes.push({ x: sx, y: sy });
 
         ctx.beginPath();
-        ctx.arc(sx, sy, st.r, 0, Math.PI * 2);
-        ctx.fillStyle = `rgba(${st.rgb}, ${alpha.toFixed(3)})`;
+        ctx.arc(sx, sy, nd.r, 0, Math.PI * 2);
+        ctx.fillStyle = `rgba(${nd.rgb}, ${alpha.toFixed(3)})`;
         ctx.fill();
-
-        if (st.sparkle && alpha > 0.48) {
-          const arm = st.r * (3.0 + twinkle * 2.1);
-          ctx.strokeStyle = `rgba(${st.rgb}, ${(alpha * 0.62).toFixed(3)})`;
-          ctx.lineWidth = 0.9;
-          ctx.beginPath();
-          ctx.moveTo(sx - arm, sy);
-          ctx.lineTo(sx + arm, sy);
-          ctx.moveTo(sx, sy - arm);
-          ctx.lineTo(sx, sy + arm);
-          ctx.stroke();
-        }
       }
 
-      // Dynamic constellation threads between nearby bright stars (desktop only to keep mobile GPU fast)
       if (!isNarrow) {
-        for (let i = 0; i < brightCoords.length; i += 1) {
-          const a = brightCoords[i];
-          for (let j = i + 1; j < brightCoords.length; j += 1) {
-            const b = brightCoords[j];
-            const dx = a.x - b.x;
-            const dy = a.y - b.y;
+        for (let i = 0; i < nearNodes.length; i += 1) {
+          for (let j = i + 1; j < nearNodes.length; j += 1) {
+            const dx = nearNodes[i].x - nearNodes[j].x;
+            const dy = nearNodes[i].y - nearNodes[j].y;
             const d2 = dx * dx + dy * dy;
-            if (d2 < 12500) {
-              const lineAlpha = (1 - d2 / 12500) * 0.16 * intensity;
+            if (d2 < 14000) {
+              const lineAlpha = (1 - d2 / 14000) * 0.14;
               ctx.strokeStyle = `rgba(56, 189, 248, ${lineAlpha.toFixed(3)})`;
-              ctx.lineWidth = 0.75;
+              ctx.lineWidth = 0.8;
               ctx.beginPath();
-              ctx.moveTo(a.x, a.y);
-              ctx.lineTo(b.x, b.y);
+              ctx.moveTo(nearNodes[i].x, nearNodes[i].y);
+              ctx.lineTo(nearNodes[j].x, nearNodes[j].y);
               ctx.stroke();
             }
           }
         }
       }
 
-      // 2. Shooting stars across space
-      if (!reducedMotion) {
-        if (!meteor.active && t > meteor.nextAt) {
-          meteor.active = true;
-          meteor.x = width * (0.12 + nextRand() * 0.65);
-          meteor.y = height * (0.04 + nextRand() * 0.36);
-          meteor.vx = 7.2 + nextRand() * 4.0;
-          meteor.vy = 2.6 + nextRand() * 2.0;
-          meteor.life = 0;
-          meteor.maxLife = 42;
-        }
-        if (meteor.active) {
-          meteor.x += meteor.vx;
-          meteor.y += meteor.vy;
-          meteor.life += 1;
-          const mProg = meteor.life / meteor.maxLife;
-          const mAlpha = Math.sin(Math.PI * mProg) * 0.78 * intensity;
-          ctx.strokeStyle = `rgba(186, 230, 253, ${mAlpha.toFixed(3)})`;
-          ctx.lineWidth = 1.6;
-          ctx.beginPath();
-          ctx.moveTo(meteor.x, meteor.y);
-          ctx.lineTo(meteor.x - meteor.vx * 7.5, meteor.y - meteor.vy * 7.5);
-          ctx.stroke();
-          if (meteor.life >= meteor.maxLife) {
-            meteor.active = false;
-            meteor.nextAt = t + 4500 + nextRand() * 5500;
-          }
-        }
-      }
-
-      // 3. Moving, animated mathematical formulas & geometric diagrams (idle drift + scroll parallax)
+      // 2. Clearly legible mathematical formulas & animated geometric plots
       for (let i = 0; i < activeEphemeralLimit; i += 1) {
         let item = ephemerals[i];
         let progress = reducedMotion ? 0.5 : (t - item.born) / item.duration;
@@ -1648,33 +1524,20 @@
 
         const env = Math.sin(Math.PI * Math.min(1, Math.max(0, progress)));
         const eased = env * env * (3 - 2 * env);
-        const alpha = eased * (0.24 + 0.56 * intensity);
+        const alpha = eased * 0.46;
         if (alpha <= 0.01) continue;
 
-        const swayX = reducedMotion
-          ? 0
-          : Math.sin(t * item.swayFreq + item.swayPhase) * item.swayAmp;
-        const drawX = Math.min(
-          item.maxX,
-          Math.max(item.minX, item.baseX + swayX + smoothPtrX * item.depth * 30)
-        );
-        const drawY = wrap(
-          item.baseY - smoothScrollY * item.depth + smoothPtrY * item.depth * 30,
-          Math.max(480, height)
-        );
-
-        const rgb = item.hue === "teal" ? "94, 234, 212" : "125, 211, 252";
+        const drawX = item.baseX;
+        const drawY = wrap(item.baseY - smoothScrollY * item.depth, Math.max(480, height));
+        const rgb = item.hue === "teal" ? "147, 197, 253" : "56, 189, 248";
 
         if (typeof ctx.save === "function") ctx.save();
         if (typeof ctx.translate === "function") {
           ctx.translate(drawX, drawY);
         }
-        if (!reducedMotion && item.kind === "diagram" && typeof ctx.rotate === "function") {
-          ctx.rotate((progress - 0.5) * item.rotSpeed);
-        }
 
         if (item.kind === "formula" && typeof ctx.fillText === "function") {
-          ctx.font = 'italic 15.5px "Cambria Math", "Georgia", "Times New Roman", serif';
+          ctx.font = '500 14.5px "IBM Plex Mono", monospace';
           ctx.textAlign = "center";
           ctx.textBaseline = "middle";
           ctx.fillStyle = `rgba(${rgb}, ${alpha.toFixed(3)})`;
@@ -1697,6 +1560,16 @@
       }
     };
 
+    kickCanvasRender = () => {
+      lastTime = 0;
+      lastDrawStamp = 0;
+      if (typeof window.requestAnimationFrame === "function") {
+        window.requestAnimationFrame(drawFrame);
+      } else {
+        drawFrame(0);
+      }
+    };
+
     resize();
     if (window.addEventListener) {
       window.addEventListener("resize", resize);
@@ -1707,22 +1580,34 @@
         },
         { passive: true }
       );
-      window.addEventListener(
-        "pointermove",
-        (e) => {
-          if (!width || !height) return;
-          targetPtrX = (e.clientX / width) - 0.5;
-          targetPtrY = (e.clientY / height) - 0.5;
-        },
-        { passive: true }
-      );
     }
     drawFrame(0);
   };
 
   initMathCanvas();
 
-  // Mobile drawer menu toggle + auto-close on navigation or outside tap
+  // Desktop Cursor-Tracked Card Spotlight (automatically skips touch devices)
+  const initInteractiveCards = () => {
+    if (typeof document === "undefined" || !document.addEventListener) return;
+    const isTouchOrReduced =
+      typeof window !== "undefined" &&
+      typeof window.matchMedia === "function" &&
+      (window.matchMedia("(prefers-reduced-motion: reduce)").matches ||
+        window.matchMedia("(hover: none)").matches);
+    if (isTouchOrReduced) return;
+
+    document.addEventListener("pointermove", (e) => {
+      if (e.pointerType === "touch") return;
+      const card = e.target && e.target.closest ? e.target.closest(".interactive-card") : null;
+      if (!card || !card.getBoundingClientRect || !card.style) return;
+      const rect = card.getBoundingClientRect();
+      if (!rect.width || !rect.height) return;
+      card.style.setProperty("--spot-x", `${Math.round(e.clientX - rect.left)}px`);
+      card.style.setProperty("--spot-y", `${Math.round(e.clientY - rect.top)}px`);
+    });
+  };
+
+  // Mobile drawer menu toggle
   const initMobileNavDrawer = () => {
     const nav = el("pill-nav");
     const toggleBtn = el("nav-menu-toggle");
@@ -1768,7 +1653,7 @@
 
   initMobileNavDrawer();
 
-  // Navbar frosted background appears only after scrolling (floating at the very top)
+  // Top bar background on scroll
   const initNavScrollState = () => {
     const nav = el("pill-nav");
     if (!nav || !nav.classList || typeof window === "undefined" || !window.addEventListener) return;
@@ -1785,8 +1670,8 @@
     update();
   };
 
-  // Pop-up entrance animation per section/card (desktop repeats on re-entry; mobile reveals once for 60fps scroll)
-  const initPopAnimations = () => {
+  // Smooth Scroll-Reveal Entrance (desktop replays smoothly on re-entry; mobile single-shot for 60fps)
+  const initSmoothEntrance = () => {
     if (typeof window === "undefined" || typeof document === "undefined") return;
     if (!document.documentElement || !document.querySelectorAll) return;
     const reduced =
@@ -1799,12 +1684,12 @@
       (typeof window.matchMedia === "function" && window.matchMedia("(hover: none)").matches);
 
     const SELECTORS = [
-      ".hero-card",
+      ".hero-band",
       ".section-head",
-      ".pillar-card",
-      ".project-card",
-      ".workflow-step",
-      ".journey-item",
+      ".pillar-item",
+      ".case-study",
+      ".workflow-ledger",
+      ".journey-row",
       ".about-section",
       "#more-work",
       "#education",
@@ -1816,21 +1701,17 @@
         entries.forEach((entry) => {
           const node = entry.target;
           if (!node || !node.classList) return;
-          if (entry.isIntersecting && (entry.intersectionRatio === undefined || entry.intersectionRatio >= 0.05)) {
-            if (!node.classList.contains("is-in")) {
-              node.classList.remove("pop-replay");
-              node.classList.add("is-in");
-            }
+          if (entry.isIntersecting) {
+            node.classList.add("is-in");
             if (isTouchOrNarrow && typeof observer.unobserve === "function") {
               observer.unobserve(node);
             }
-          } else if (!isTouchOrNarrow && !entry.isIntersecting) {
+          } else if (!isTouchOrNarrow) {
             node.classList.remove("is-in");
-            node.classList.remove("pop-replay");
           }
         });
       },
-      { threshold: isTouchOrNarrow ? 0.05 : [0, 0.05], rootMargin: "0px 0px -6% 0px" }
+      { threshold: 0.05, rootMargin: "0px 0px -4% 0px" }
     );
 
     refreshPop = () => {
@@ -1842,35 +1723,16 @@
         const parent = node.parentElement;
         const idx = groupCount.get(parent) || 0;
         groupCount.set(parent, idx + 1);
-        const delayMs = isTouchOrNarrow ? Math.min(idx, 3) * 45 : Math.min(idx, 5) * 90;
+        const delayMs = Math.min(idx, 5) * 60;
         if (node.style) node.style.setProperty("--pop-delay", `${delayMs}ms`);
         observer.observe(node);
       });
       document.documentElement.classList.add("js-pop");
       if (typeof refreshScrollbarMetrics === "function") refreshScrollbarMetrics();
     };
-
-    // Replay the pop animation on the destination section when a navbar link is clicked
-    document.addEventListener("click", (e) => {
-      const link = e.target && e.target.closest ? e.target.closest("[data-nav-sec]") : null;
-      if (!link || !link.dataset) return;
-      const sec = el(link.dataset.navSec);
-      if (!sec) return;
-      setTimeout(() => {
-        const targets = Array.from(sec.querySelectorAll(".reveal-pop"));
-        if (sec.classList && sec.classList.contains("reveal-pop")) targets.unshift(sec);
-        targets.forEach((node, i) => {
-          node.classList.add("is-in");
-          node.classList.remove("pop-replay");
-          void node.offsetWidth;
-          if (node.style) node.style.setProperty("--pop-delay", `${Math.min(i, 6) * 80}ms`);
-          node.classList.add("pop-replay");
-        });
-      }, 420);
-    });
   };
 
-  // Active section indicator in Floating Pill Navbar (never hides content)
+  // Active section indicator in Top Bar
   const initActiveNavObserver = () => {
     if (typeof window === "undefined" || typeof window.IntersectionObserver !== "function") return;
     if (typeof document === "undefined" || !document.querySelectorAll) return;
@@ -1939,7 +1801,7 @@
   const copyText = (text, btn) => {
     const markCopied = () => {
       const orig = btn.textContent;
-      btn.textContent = "Copied!";
+      btn.textContent = "Copied";
       btn.classList.add("is-copied");
       setTimeout(() => {
         btn.textContent = orig;
@@ -1964,80 +1826,6 @@
       } catch (_) {}
       document.body.removeChild(ta);
     }
-  };
-
-  // Interactive Card Spotlight & Subtle 3D Tilt (disabled on touch devices or when simulator is open)
-  const initInteractiveCards = () => {
-    if (typeof document === "undefined" || !document.addEventListener) return;
-    const isTouchOrReduced =
-      typeof window !== "undefined" &&
-      typeof window.matchMedia === "function" &&
-      (window.matchMedia("(prefers-reduced-motion: reduce)").matches ||
-        window.matchMedia("(hover: none)").matches);
-
-    if (isTouchOrReduced) return;
-
-    const reducedMotion = false;
-
-    let activeCard = null;
-
-    const resetCard = (card) => {
-      if (!card || !card.style) return;
-      card.style.setProperty("--tilt-x", "0deg");
-      card.style.setProperty("--tilt-y", "0deg");
-    };
-
-    document.addEventListener("pointermove", (e) => {
-      if (e.pointerType === "touch") return;
-      const card = e.target && e.target.closest ? e.target.closest(".interactive-card") : null;
-      if (activeCard && activeCard !== card) {
-        resetCard(activeCard);
-      }
-      activeCard = card;
-      if (!card || !card.getBoundingClientRect || !card.style) return;
-
-      const rect = card.getBoundingClientRect();
-      if (!rect.width || !rect.height) return;
-      const x = e.clientX - rect.left;
-      const y = e.clientY - rect.top;
-      card.style.setProperty("--spot-x", `${Math.round(x)}px`);
-      card.style.setProperty("--spot-y", `${Math.round(y)}px`);
-
-      const hasOpenSim = card.querySelector && card.querySelector(".sim-details[open]");
-      if (hasOpenSim) {
-        card.classList.add("has-open-sim");
-        resetCard(card);
-        return;
-      }
-      card.classList.remove("has-open-sim");
-
-      if (!reducedMotion) {
-        const nx = (x / rect.width) - 0.5;
-        const ny = (y / rect.height) - 0.5;
-        const maxDeg = card.classList.contains("project-card") || card.classList.contains("hero-card") ? 1.4 : 3.2;
-        const tiltX = (-ny * maxDeg).toFixed(2);
-        const tiltY = (nx * maxDeg).toFixed(2);
-        card.style.setProperty("--tilt-x", `${tiltX}deg`);
-        card.style.setProperty("--tilt-y", `${tiltY}deg`);
-      }
-    });
-
-    document.addEventListener(
-      "toggle",
-      (e) => {
-        const det = e.target;
-        if (!det || !det.classList || !det.classList.contains("sim-details")) return;
-        const parentCard = det.closest ? det.closest(".interactive-card") : null;
-        if (!parentCard) return;
-        if (det.open) {
-          parentCard.classList.add("has-open-sim");
-          resetCard(parentCard);
-        } else {
-          parentCard.classList.remove("has-open-sim");
-        }
-      },
-      true
-    );
   };
 
   if (typeof document !== "undefined" && document.addEventListener) {
@@ -2146,7 +1934,7 @@
   }
 
   initNavScrollState();
-  initPopAnimations();
+  initSmoothEntrance();
   tampil();
   initActiveNavObserver();
   initInteractiveCards();
