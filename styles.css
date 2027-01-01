@@ -1945,6 +1945,14 @@ h3 {
 }
 
 @media (max-width: 768px) {
+  html {
+    font-size: 14.5px;
+  }
+
+  body {
+    line-height: 1.5;
+  }
+
   .container {
     max-width: 100%;
     padding: 0 0.9rem 3rem;
@@ -2072,15 +2080,45 @@ h3 {
   }
 
   h1 {
-    font-size: 1.72rem;
+    font-size: 1.62rem;
   }
 
   h2 {
-    font-size: 1.26rem;
+    font-size: 1.18rem;
+  }
+
+  h3 {
+    font-size: 1.02rem;
   }
 
   .lead {
-    font-size: 0.96rem;
+    font-size: 0.9rem;
+    line-height: 1.5;
+  }
+
+  .section-note {
+    font-size: 0.84rem;
+    line-height: 1.48;
+  }
+
+  .project-summary {
+    font-size: 0.86rem;
+    line-height: 1.5;
+  }
+
+  .pillar-desc,
+  .workflow-desc,
+  .journey-desc,
+  .about-section p,
+  .tech-details-body {
+    font-size: 0.84rem;
+    line-height: 1.48;
+  }
+
+  .card li,
+  .cv-item li {
+    font-size: 0.85rem;
+    line-height: 1.48;
   }
 
   .pillars-grid,
@@ -2094,6 +2132,59 @@ h3 {
 }
 
 @media (max-width: 640px) {
+  html {
+    font-size: 13.5px;
+  }
+
+  body {
+    line-height: 1.46;
+  }
+
+  h1 {
+    font-size: 1.54rem;
+  }
+
+  h2 {
+    font-size: 1.14rem;
+  }
+
+  .lead {
+    font-size: 0.88rem;
+  }
+
+  .about-section p {
+    margin-bottom: 0.65rem;
+  }
+
+  .card li {
+    margin-bottom: 0.28rem;
+  }
+
+  .more-awam {
+    font-size: 0.86rem;
+    line-height: 1.46;
+  }
+
+  .more-tech {
+    font-size: 0.8rem;
+    line-height: 1.45;
+  }
+
+  .meta {
+    font-size: 0.82rem;
+    line-height: 1.42;
+  }
+
+  .footer-title {
+    font-size: 0.94rem;
+  }
+
+  .cv-section p,
+  .cv-item ul {
+    font-size: 0.84rem;
+    line-height: 1.45;
+  }
+
   .brand-meta small {
     display: none;
   }
@@ -2170,6 +2261,10 @@ h3 {
 }
 
 @media print {
+  html {
+    font-size: 16px !important;
+  }
+
   body {
     background: #ffffff !important;
     background-image: none !important;
