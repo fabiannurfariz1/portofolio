@@ -634,6 +634,12 @@
       navCv.textContent = cvLabel;
     }
 
+    const navCvMobile = el("nav-cv-link-mobile");
+    if (navCvMobile && cvHref) {
+      navCvMobile.setAttribute("href", cvHref);
+      navCvMobile.textContent = aktif === "analis" ? "Data CV" : aktif === "ai" ? "AI CV" : "View CV";
+    }
+
     setHtml(
       "kontak",
       cvHref ? `<a class="btn-secondary" href="${escapeHtml(cvHref)}">${escapeHtml(cvLabel)}</a>` : ""
@@ -938,6 +944,7 @@
   applyGlow(glowValue, false);
 
   let flashFloatingScrollbar = null;
+  let refreshScrollbarMetrics = null;
 
   const glowSlider = el("glow-slider");
   if (glowSlider && glowSlider.addEventListener) {
@@ -960,7 +967,7 @@
     });
   }
 
-  // Overlay Floating Scrollbar (only visible while scrolling/dragging, color synced via --glow-alpha)
+  // Overlay Floating Scrollbar (cached layout metrics + rAF throttle to prevent scroll layout thrashing)
   const initFloatingScrollbar = () => {
     const bar = el("floating-scrollbar");
     const thumb = el("floating-scrollbar-thumb");
@@ -970,8 +977,10 @@
     let isDragging = false;
     let dragStartY = 0;
     let dragStartScroll = 0;
+    let pendingRaf = false;
+    let metrics = { viewH: 800, scrollH: 800, trackH: 784, scrollable: false, thumbH: 784, maxScroll: 1, maxThumbTop: 1 };
 
-    const getMetrics = () => {
+    const measureMetrics = () => {
       const docEl = document.documentElement || {};
       const body = document.body || {};
       const viewH = Number(window.innerHeight || docEl.clientHeight) || 800;
@@ -987,29 +996,37 @@
         : trackH;
       const maxScroll = Math.max(1, scrollH - viewH);
       const maxThumbTop = Math.max(1, trackH - thumbH);
-      return { viewH, scrollH, trackH, scrollable, thumbH, maxScroll, maxThumbTop };
+      metrics = { viewH, scrollH, trackH, scrollable, thumbH, maxScroll, maxThumbTop };
+      if (thumb.style) {
+        thumb.style.height = `${metrics.thumbH}px`;
+      }
     };
 
-    const syncThumb = () => {
-      const m = getMetrics();
-      if (!m.scrollable) {
+    const syncThumbPosition = () => {
+      pendingRaf = false;
+      if (!metrics.scrollable) {
         if (bar.classList) bar.classList.remove("is-visible");
         return false;
       }
       const curScroll = Math.min(
-        m.maxScroll,
+        metrics.maxScroll,
         Math.max(0, Number(window.scrollY || window.pageYOffset) || 0)
       );
-      const topPx = Math.round((curScroll / m.maxScroll) * m.maxThumbTop);
+      const topPx = Math.round((curScroll / metrics.maxScroll) * metrics.maxThumbTop);
       if (thumb.style) {
-        thumb.style.height = `${m.thumbH}px`;
-        thumb.style.transform = `translateY(${topPx}px)`;
+        thumb.style.transform = `translate3d(0, ${topPx}px, 0)`;
       }
       return true;
     };
 
     const revealTemporarily = () => {
-      if (!syncThumb()) return;
+      if (!metrics.scrollable) return;
+      if (!pendingRaf && typeof window.requestAnimationFrame === "function") {
+        pendingRaf = true;
+        window.requestAnimationFrame(syncThumbPosition);
+      } else {
+        syncThumbPosition();
+      }
       if (bar.classList) bar.classList.add("is-visible");
       if (hideTimer) clearTimeout(hideTimer);
       if (!isDragging) {
@@ -1021,15 +1038,26 @@
       }
     };
 
-    flashFloatingScrollbar = revealTemporarily;
+    refreshScrollbarMetrics = () => {
+      measureMetrics();
+      syncThumbPosition();
+    };
+    flashFloatingScrollbar = () => {
+      measureMetrics();
+      revealTemporarily();
+    };
 
     if (window.addEventListener) {
       window.addEventListener("scroll", revealTemporarily, { passive: true });
-      window.addEventListener("resize", syncThumb, { passive: true });
+      window.addEventListener("resize", refreshScrollbarMetrics, { passive: true });
+    }
+    if (typeof document.addEventListener === "function") {
+      document.addEventListener("toggle", refreshScrollbarMetrics, true);
     }
 
     if (thumb.addEventListener) {
       thumb.addEventListener("pointerdown", (e) => {
+        measureMetrics();
         isDragging = true;
         dragStartY = e.clientY;
         dragStartScroll = Number(window.scrollY || window.pageYOffset) || 0;
@@ -1048,11 +1076,10 @@
 
       thumb.addEventListener("pointermove", (e) => {
         if (!isDragging) return;
-        const m = getMetrics();
         const deltaY = e.clientY - dragStartY;
-        const nextScroll = dragStartScroll + (deltaY / m.maxThumbTop) * m.maxScroll;
+        const nextScroll = dragStartScroll + (deltaY / metrics.maxThumbTop) * metrics.maxScroll;
         if (typeof window.scrollTo === "function") {
-          window.scrollTo(0, Math.min(m.maxScroll, Math.max(0, nextScroll)));
+          window.scrollTo(0, Math.min(metrics.maxScroll, Math.max(0, nextScroll)));
         }
       });
 
@@ -1066,7 +1093,7 @@
       thumb.addEventListener("pointercancel", endDrag);
     }
 
-    syncThumb();
+    refreshScrollbarMetrics();
   };
 
   initFloatingScrollbar();
@@ -1265,7 +1292,8 @@
     const resize = () => {
       width = window.innerWidth || 1024;
       height = window.innerHeight || 768;
-      const dpr = Math.min(2, Number(window.devicePixelRatio) || 1);
+      const isNarrow = width <= 768;
+      const dpr = isNarrow ? 1 : Math.min(1.5, Number(window.devicePixelRatio) || 1);
       canvas.width = Math.round(width * dpr);
       canvas.height = Math.round(height * dpr);
       if (typeof ctx.setTransform === "function") {
@@ -1463,14 +1491,24 @@
     };
 
     let lastTime = 0;
+    let lastDrawStamp = 0;
 
     const drawFrame = (t) => {
+      const isNarrow = width <= 768;
+      if (!reducedMotion && isNarrow && lastDrawStamp && t - lastDrawStamp < 32) {
+        if (typeof window.requestAnimationFrame === "function") {
+          window.requestAnimationFrame(drawFrame);
+        }
+        return;
+      }
+      lastDrawStamp = t;
+
       const dt = lastTime ? Math.min(0.06, Math.max(0.001, (t - lastTime) / 1000)) : 0.016;
       lastTime = t;
 
       targetScrollY = Number(window.scrollY || window.pageYOffset) || 0;
       const scrollDelta = targetScrollY - smoothScrollY;
-      smoothScrollY += reducedMotion ? scrollDelta : scrollDelta * 0.14;
+      smoothScrollY += reducedMotion ? scrollDelta : scrollDelta * (isNarrow ? 0.28 : 0.14);
       const scrollVel = reducedMotion ? 0 : scrollDelta;
 
       smoothPtrX += (targetPtrX - smoothPtrX) * 0.08;
@@ -1478,10 +1516,12 @@
 
       ctx.clearRect(0, 0, width, height);
       const intensity = Math.max(0.14, glowValue / 100);
+      const activeStarLimit = isNarrow ? Math.min(58, stars.length) : stars.length;
+      const activeEphemeralLimit = isNarrow ? Math.min(5, ephemerals.length) : ephemerals.length;
 
       // 1. Living 3D Starfield (continuous drift + scroll parallax + warp streak + constellations)
       const brightCoords = [];
-      for (let i = 0; i < stars.length; i += 1) {
+      for (let i = 0; i < activeStarLimit; i += 1) {
         const st = stars[i];
         if (!reducedMotion) {
           st.x = wrap(st.x + (st.vx * dt) / Math.max(320, width), 1);
@@ -1497,7 +1537,7 @@
         const alpha = Math.min(1, twinkle * (0.48 + 0.56 * intensity));
 
         if (st.halo) {
-          brightCoords.push({ x: sx, y: sy, alpha });
+          if (!isNarrow) brightCoords.push({ x: sx, y: sy, alpha });
           ctx.beginPath();
           ctx.arc(sx, sy, st.r * 3.3, 0, Math.PI * 2);
           ctx.fillStyle = `rgba(${st.rgb}, ${(alpha * 0.18).toFixed(3)})`;
@@ -1533,22 +1573,24 @@
         }
       }
 
-      // Dynamic constellation threads between nearby bright stars
-      for (let i = 0; i < brightCoords.length; i += 1) {
-        const a = brightCoords[i];
-        for (let j = i + 1; j < brightCoords.length; j += 1) {
-          const b = brightCoords[j];
-          const dx = a.x - b.x;
-          const dy = a.y - b.y;
-          const d2 = dx * dx + dy * dy;
-          if (d2 < 12500) {
-            const lineAlpha = (1 - d2 / 12500) * 0.16 * intensity;
-            ctx.strokeStyle = `rgba(56, 189, 248, ${lineAlpha.toFixed(3)})`;
-            ctx.lineWidth = 0.75;
-            ctx.beginPath();
-            ctx.moveTo(a.x, a.y);
-            ctx.lineTo(b.x, b.y);
-            ctx.stroke();
+      // Dynamic constellation threads between nearby bright stars (desktop only to keep mobile GPU fast)
+      if (!isNarrow) {
+        for (let i = 0; i < brightCoords.length; i += 1) {
+          const a = brightCoords[i];
+          for (let j = i + 1; j < brightCoords.length; j += 1) {
+            const b = brightCoords[j];
+            const dx = a.x - b.x;
+            const dy = a.y - b.y;
+            const d2 = dx * dx + dy * dy;
+            if (d2 < 12500) {
+              const lineAlpha = (1 - d2 / 12500) * 0.16 * intensity;
+              ctx.strokeStyle = `rgba(56, 189, 248, ${lineAlpha.toFixed(3)})`;
+              ctx.lineWidth = 0.75;
+              ctx.beginPath();
+              ctx.moveTo(a.x, a.y);
+              ctx.lineTo(b.x, b.y);
+              ctx.stroke();
+            }
           }
         }
       }
@@ -1584,7 +1626,7 @@
       }
 
       // 3. Moving, animated mathematical formulas & geometric diagrams (idle drift + scroll parallax)
-      for (let i = 0; i < ephemerals.length; i += 1) {
+      for (let i = 0; i < activeEphemeralLimit; i += 1) {
         let item = ephemerals[i];
         let progress = reducedMotion ? 0.5 : (t - item.born) / item.duration;
         if (!reducedMotion && progress >= 1) {
@@ -1680,20 +1722,70 @@
 
   initMathCanvas();
 
+  // Mobile drawer menu toggle + auto-close on navigation or outside tap
+  const initMobileNavDrawer = () => {
+    const nav = el("pill-nav");
+    const toggleBtn = el("nav-menu-toggle");
+    if (!nav || !toggleBtn || !toggleBtn.addEventListener) return;
+
+    const setMenuOpen = (open) => {
+      if (nav.classList) {
+        if (open) nav.classList.add("is-menu-open");
+        else nav.classList.remove("is-menu-open");
+      }
+      if (toggleBtn.setAttribute) {
+        toggleBtn.setAttribute("aria-expanded", open ? "true" : "false");
+        toggleBtn.setAttribute("aria-label", open ? "Close navigation menu" : "Open navigation menu");
+      }
+    };
+
+    toggleBtn.addEventListener("click", (e) => {
+      if (e && e.stopPropagation) e.stopPropagation();
+      const isOpen = nav.classList && nav.classList.contains("is-menu-open");
+      setMenuOpen(!isOpen);
+    });
+
+    if (typeof document !== "undefined" && document.addEventListener) {
+      document.addEventListener("click", (e) => {
+        if (!nav.classList || !nav.classList.contains("is-menu-open")) return;
+        const t = e.target;
+        if (t && t.closest && t.closest("[data-nav-sec]")) {
+          setMenuOpen(false);
+          return;
+        }
+        if (nav.contains && !nav.contains(t)) {
+          setMenuOpen(false);
+        }
+      });
+
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape" && nav.classList && nav.classList.contains("is-menu-open")) {
+          setMenuOpen(false);
+        }
+      });
+    }
+  };
+
+  initMobileNavDrawer();
+
   // Navbar frosted background appears only after scrolling (floating at the very top)
   const initNavScrollState = () => {
     const nav = el("pill-nav");
     if (!nav || !nav.classList || typeof window === "undefined" || !window.addEventListener) return;
+    let scrolledState = null;
     const update = () => {
       const y = Number(window.scrollY || window.pageYOffset) || 0;
-      if (y > 24) nav.classList.add("is-scrolled");
+      const next = y > 24;
+      if (next === scrolledState) return;
+      scrolledState = next;
+      if (next) nav.classList.add("is-scrolled");
       else nav.classList.remove("is-scrolled");
     };
     window.addEventListener("scroll", update, { passive: true });
     update();
   };
 
-  // Pop-up entrance animation per section/card (progressive enhancement; content stays visible without JS/IO)
+  // Pop-up entrance animation per section/card (desktop repeats on re-entry; mobile reveals once for 60fps scroll)
   const initPopAnimations = () => {
     if (typeof window === "undefined" || typeof document === "undefined") return;
     if (!document.documentElement || !document.querySelectorAll) return;
@@ -1701,6 +1793,10 @@
       typeof window.matchMedia === "function" &&
       window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     if (reduced || typeof window.IntersectionObserver !== "function") return;
+
+    const isTouchOrNarrow =
+      (Number(window.innerWidth) || 1280) <= 768 ||
+      (typeof window.matchMedia === "function" && window.matchMedia("(hover: none)").matches);
 
     const SELECTORS = [
       ".hero-card",
@@ -1715,7 +1811,6 @@
       ".footer-cta"
     ].join(",");
 
-    // Keep observing forever so the pop replays every time a card re-enters the viewport while scrolling
     const observer = new window.IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
@@ -1726,14 +1821,16 @@
               node.classList.remove("pop-replay");
               node.classList.add("is-in");
             }
-          } else if (!entry.isIntersecting) {
-            // Fully left the viewport: reset so the next entrance pops again
+            if (isTouchOrNarrow && typeof observer.unobserve === "function") {
+              observer.unobserve(node);
+            }
+          } else if (!isTouchOrNarrow && !entry.isIntersecting) {
             node.classList.remove("is-in");
             node.classList.remove("pop-replay");
           }
         });
       },
-      { threshold: [0, 0.05], rootMargin: "0px 0px -6% 0px" }
+      { threshold: isTouchOrNarrow ? 0.05 : [0, 0.05], rootMargin: "0px 0px -6% 0px" }
     );
 
     refreshPop = () => {
@@ -1745,10 +1842,12 @@
         const parent = node.parentElement;
         const idx = groupCount.get(parent) || 0;
         groupCount.set(parent, idx + 1);
-        if (node.style) node.style.setProperty("--pop-delay", `${Math.min(idx, 5) * 90}ms`);
+        const delayMs = isTouchOrNarrow ? Math.min(idx, 3) * 45 : Math.min(idx, 5) * 90;
+        if (node.style) node.style.setProperty("--pop-delay", `${delayMs}ms`);
         observer.observe(node);
       });
       document.documentElement.classList.add("js-pop");
+      if (typeof refreshScrollbarMetrics === "function") refreshScrollbarMetrics();
     };
 
     // Replay the pop animation on the destination section when a navbar link is clicked
@@ -1867,13 +1966,18 @@
     }
   };
 
-  // Interactive Card Spotlight & Subtle 3D Tilt (disabled when simulator inside card is open)
+  // Interactive Card Spotlight & Subtle 3D Tilt (disabled on touch devices or when simulator is open)
   const initInteractiveCards = () => {
     if (typeof document === "undefined" || !document.addEventListener) return;
-    const reducedMotion =
+    const isTouchOrReduced =
       typeof window !== "undefined" &&
       typeof window.matchMedia === "function" &&
-      window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      (window.matchMedia("(prefers-reduced-motion: reduce)").matches ||
+        window.matchMedia("(hover: none)").matches);
+
+    if (isTouchOrReduced) return;
+
+    const reducedMotion = false;
 
     let activeCard = null;
 

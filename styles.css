@@ -161,7 +161,6 @@ select:focus-visible {
 .ambient-orb {
   position: absolute;
   border-radius: 50%;
-  filter: blur(64px);
   opacity: var(--glow-alpha);
   transition: opacity 0.2s ease;
 }
@@ -216,7 +215,7 @@ select:focus-visible {
   top: 0.85rem;
   z-index: 60;
   display: flex;
-  flex-wrap: wrap;
+  flex-wrap: nowrap;
   justify-content: space-between;
   align-items: center;
   gap: 0.65rem 1rem;
@@ -228,21 +227,67 @@ select:focus-visible {
   box-shadow: none;
   pointer-events: none;
   transition:
-    background-color 0.32s ease,
-    border-color 0.32s ease,
-    box-shadow 0.32s ease,
-    backdrop-filter 0.32s ease;
+    background-color 0.28s ease,
+    border-color 0.28s ease,
+    box-shadow 0.28s ease;
+}
+
+.nav-top-row {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.nav-mobile-actions {
+  display: none;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.nav-menu-toggle {
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 9px;
+  border: 1px solid var(--border-strong);
+  background: rgba(12, 23, 41, 0.92);
+  color: var(--ink);
+  cursor: pointer;
+}
+
+.nav-menu-toggle:hover,
+.nav-menu-toggle[aria-expanded="true"] {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.nav-drawer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.65rem 1rem;
+  flex: 1;
+  min-width: 0;
 }
 
 /* Frosted bar appears only after the page is scrolled; at the very top the nav floats freely */
 .pill-nav.is-scrolled {
-  background: rgba(8, 17, 32, 0.82);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
+  background: rgba(8, 17, 32, 0.92);
   border-color: rgba(56, 189, 248, 0.26);
   box-shadow:
     0 14px 36px rgba(2, 6, 23, 0.58),
     inset 0 1px 0 rgba(255, 255, 255, 0.06);
+}
+
+@media (min-width: 769px) {
+  .pill-nav.is-scrolled {
+    background: rgba(8, 17, 32, 0.82);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+  }
 }
 
 /* Floating nav: no bar background; each control floats on its own and stays legible over content */
@@ -396,7 +441,7 @@ select:focus-visible {
   transform: translateY(-1px);
 }
 
-/* Interactive Card Surface (Spotlight + Subtle 3D Tilt) */
+/* Card Surface (lightweight GPU fill; 3D tilt & spotlight only on fine-pointer desktops) */
 .card,
 .hero-card,
 .about-section,
@@ -404,51 +449,56 @@ select:focus-visible {
 .workflow-step,
 .journey-card {
   position: relative;
-  background: var(--surface);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
+  background: rgba(11, 22, 41, 0.92);
   border: 1px solid var(--border);
   border-radius: 16px;
+  contain: layout style;
   box-shadow:
-    0 16px 40px rgba(2, 6, 23, 0.42),
+    0 14px 34px rgba(2, 6, 23, 0.4),
     inset 0 1px 0 rgba(255, 255, 255, 0.05);
 }
 
 .interactive-card {
-  --spot-x: 50%;
-  --spot-y: 50%;
-  --tilt-x: 0deg;
-  --tilt-y: 0deg;
-  transform: perspective(1100px) rotateX(var(--tilt-x, 0deg)) rotateY(var(--tilt-y, 0deg));
-  transition: transform 0.18s ease-out, border-color 0.2s ease, box-shadow 0.2s ease;
   overflow: hidden;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
 }
 
-.interactive-card::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  border-radius: inherit;
-  pointer-events: none;
-  background: radial-gradient(
-    460px circle at var(--spot-x, 50%) var(--spot-y, 50%),
-    rgba(45, 212, 191, calc(0.13 * var(--glow-alpha))),
-    transparent 65%
-  );
-  opacity: 0;
-  transition: opacity 0.22s ease;
-}
+@media (hover: hover) and (pointer: fine) {
+  .interactive-card {
+    --spot-x: 50%;
+    --spot-y: 50%;
+    --tilt-x: 0deg;
+    --tilt-y: 0deg;
+    transform: perspective(1100px) rotateX(var(--tilt-x, 0deg)) rotateY(var(--tilt-y, 0deg));
+    transition: transform 0.18s ease-out, border-color 0.2s ease, box-shadow 0.2s ease;
+  }
 
-.interactive-card:hover {
-  border-color: var(--border-strong);
-}
+  .interactive-card::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    pointer-events: none;
+    background: radial-gradient(
+      460px circle at var(--spot-x, 50%) var(--spot-y, 50%),
+      rgba(45, 212, 191, calc(0.13 * var(--glow-alpha))),
+      transparent 65%
+    );
+    opacity: 0;
+    transition: opacity 0.22s ease;
+  }
 
-.interactive-card:hover::before {
-  opacity: 1;
-}
+  .interactive-card:hover {
+    border-color: var(--border-strong);
+  }
 
-.interactive-card.has-open-sim {
-  transform: none !important;
+  .interactive-card:hover::before {
+    opacity: 1;
+  }
+
+  .interactive-card.has-open-sim {
+    transform: none !important;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -1878,10 +1928,15 @@ h3 {
 }
 
 /* Responsive */
-@media (max-width: 880px) {
+@media (max-width: 960px) {
   .pill-nav {
     border-radius: 18px;
-    padding: 0.65rem 0.85rem;
+    padding: 0.6rem 0.85rem;
+    flex-wrap: wrap;
+  }
+
+  .nav-drawer {
+    flex: 1 1 auto;
   }
 
   .workflow-grid {
@@ -1889,59 +1944,222 @@ h3 {
   }
 }
 
-@media (max-width: 720px) {
+@media (max-width: 768px) {
+  .container {
+    max-width: 100%;
+    padding: 0 0.9rem 3rem;
+  }
+
+  .pill-nav {
+    top: 0;
+    margin: 0 -0.9rem 1.15rem;
+    padding: 0.6rem 0.9rem;
+    border-radius: 0 0 14px 14px;
+    border-top: none;
+    border-left: none;
+    border-right: none;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+  }
+
+  .pill-nav.is-scrolled,
+  .pill-nav.is-menu-open {
+    background: rgba(6, 12, 24, 0.96);
+    border-bottom: 1px solid rgba(56, 189, 248, 0.24);
+    box-shadow: 0 10px 26px rgba(2, 6, 23, 0.65);
+  }
+
+  .nav-top-row {
+    width: 100%;
+    justify-content: space-between;
+    gap: 0.5rem;
+  }
+
+  .nav-mobile-actions {
+    display: inline-flex;
+  }
+
+  .pill-nav-cv-desktop {
+    display: none;
+  }
+
+  .pill-nav-cv-mobile {
+    padding: 0.36rem 0.72rem;
+    font-size: 0.78rem;
+  }
+
+  .nav-drawer {
+    display: none;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.65rem;
+    margin-top: 0.65rem;
+    padding-top: 0.65rem;
+    border-top: 1px solid var(--border);
+  }
+
+  .pill-nav.is-menu-open .nav-drawer {
+    display: flex;
+  }
+
+  .pill-nav-links {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.35rem;
+  }
+
+  .pill-nav-links a {
+    text-align: center;
+    padding: 0.45rem 0.55rem;
+    background: rgba(15, 29, 50, 0.72);
+    border-color: var(--border);
+    font-size: 0.82rem;
+    text-shadow: none;
+  }
+
+  .pill-nav-tools {
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  .glow-control {
+    width: 100%;
+    justify-content: space-between;
+    padding: 0.4rem 0.75rem;
+  }
+
+  .glow-slider {
+    flex: 1;
+    max-width: 190px;
+  }
+
+  .dashboard-section,
+  .about-section,
+  #more-work,
+  #education {
+    scroll-margin-top: 4.5rem;
+  }
+
   .site-header {
     grid-template-columns: 1fr;
-    gap: 1.35rem;
-    padding: 1.5rem;
+    gap: 1.15rem;
+    padding: 1.25rem;
+    margin-bottom: 1.75rem;
   }
 
   .header-photo {
-    justify-content: flex-start;
+    justify-content: center;
     order: -1;
   }
 
+  .photo-arch-stage {
+    padding: 0.38rem;
+  }
+
   .profile-photo {
-    width: 175px;
+    width: 138px;
   }
 
   .hero-floating-chips {
-    justify-content: flex-start;
+    justify-content: center;
+    gap: 0.3rem;
+  }
+
+  .hero-float-chip {
+    font-size: 0.68rem;
+    padding: 0.18rem 0.5rem;
+  }
+
+  h1 {
+    font-size: 1.72rem;
+  }
+
+  h2 {
+    font-size: 1.26rem;
+  }
+
+  .lead {
+    font-size: 0.96rem;
   }
 
   .pillars-grid,
   .sim-layout {
     grid-template-columns: 1fr;
   }
+
+  .sim-inputs {
+    grid-template-columns: 1fr;
+  }
 }
 
 @media (max-width: 640px) {
-  .container {
-    padding: 0.85rem 0.95rem 3rem;
-  }
-
-  .pill-nav-links {
-    width: 100%;
-    order: 3;
-    justify-content: flex-start;
-    padding-top: 0.35rem;
-    border-top: 1px solid var(--border);
-  }
-
-  .glow-label {
+  .brand-meta small {
     display: none;
   }
 
   .card,
   .about-section,
+  .pillar-card,
+  .workflow-step,
+  .journey-card,
   .cv-sheet {
-    padding: 1.2rem;
+    padding: 1.1rem;
+    border-radius: 14px;
+  }
+
+  .journey-timeline {
+    padding-left: 1.25rem;
+  }
+
+  .journey-dot {
+    left: -1.16rem;
+    width: 10px;
+    height: 10px;
+  }
+
+  .more-item-head {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.35rem;
+  }
+
+  .tag-row {
+    gap: 0.3rem;
+  }
+
+  .tag {
+    font-size: 0.68rem;
+    padding: 0.1rem 0.38rem;
   }
 
   .more-grid,
   .thumb-grid,
   .workflow-grid {
     grid-template-columns: 1fr;
+  }
+
+  .footer-cta {
+    padding: 1.15rem;
+  }
+}
+
+/* Lightweight entrance on mobile / touch devices to avoid heavy GPU re-layering */
+@media (max-width: 768px), (hover: none) {
+  @keyframes popInMobile {
+    0% {
+      opacity: 0;
+      transform: translateY(14px);
+    }
+    100% {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  .js-pop .reveal-pop.is-in,
+  .js-pop .reveal-pop.is-in.pop-replay {
+    animation: popInMobile 0.38s ease-out var(--pop-delay, 0ms) backwards;
   }
 }
 
